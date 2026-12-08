@@ -53,6 +53,13 @@ if (!empty($_POST['website'] ?? '')) {
     page('Merci', 'Votre demande a bien été prise en compte.', true);
 }
 
+// Candidate submissions must use the dedicated confidential database flow.
+// This also prevents an older cached form from emailing a CV attachment.
+if (($_POST['request_type'] ?? '') === 'candidat') {
+    header('Location: '.($siteLanguage === 'en' ? '/en/candidats#candidature' : '/candidats#candidature'), true, 303);
+    exit;
+}
+
 $name = clean_line((string)($_POST['name'] ?? ''));
 $email = clean_line((string)($_POST['email'] ?? ''));
 $company = clean_line((string)($_POST['company'] ?? ''));
@@ -81,46 +88,7 @@ $headers = [
     'X-Mailer: PHP/'.PHP_VERSION,
 ];
 
-if ($isCandidate) {
-    $file = $_FILES['cv'] ?? null;
-    if (!$file || (int)$file['error'] !== UPLOAD_ERR_OK) {
-        page('CV manquant', 'Veuillez sélectionner votre CV avant d’envoyer la candidature.', false);
-    }
-
-    if ((int)$file['size'] > 5 * 1024 * 1024) {
-        page('Fichier trop volumineux', 'Votre CV ne doit pas dépasser 5 Mo.', false);
-    }
-
-    $originalName = (string)$file['name'];
-    $extension = strtolower(pathinfo($originalName, PATHINFO_EXTENSION));
-    $allowedExtensions = ['pdf', 'doc', 'docx'];
-    if (!in_array($extension, $allowedExtensions, true)) {
-        page('Format non accepté', 'Veuillez transmettre un CV au format PDF, DOC ou DOCX.', false);
-    }
-
-    $mimeTypes = [
-        'pdf' => 'application/pdf',
-        'doc' => 'application/msword',
-        'docx' => 'application/vnd.openxmlformats-officedocument.wordprocessingml.document',
-    ];
-    $safeFilename = preg_replace('/[^A-Za-z0-9._-]/', '_', basename($originalName)) ?: 'CV.'.$extension;
-    $attachment = chunk_split(base64_encode((string)file_get_contents((string)$file['tmp_name'])));
-    $boundary = 'ari_'.bin2hex(random_bytes(12));
-    $textBody = $body;
-    $body = "--{$boundary}\r\n".
-            "Content-Type: text/plain; charset=UTF-8\r\n".
-            "Content-Transfer-Encoding: 8bit\r\n\r\n".
-            $textBody."\r\n\r\n".
-            "--{$boundary}\r\n".
-            "Content-Type: {$mimeTypes[$extension]}; name=\"{$safeFilename}\"\r\n".
-            "Content-Transfer-Encoding: base64\r\n".
-            "Content-Disposition: attachment; filename=\"{$safeFilename}\"\r\n\r\n".
-            $attachment."\r\n--{$boundary}--\r\n";
-    $headers[] = 'MIME-Version: 1.0';
-    $headers[] = 'Content-Type: multipart/mixed; boundary="'.$boundary.'"';
-} else {
-    $headers[] = 'Content-Type: text/plain; charset=UTF-8';
-}
+$headers[] = 'Content-Type: text/plain; charset=UTF-8';
 
 $sent = @mail($to, $subject, $body, implode("\r\n", $headers));
 if ($sent) {

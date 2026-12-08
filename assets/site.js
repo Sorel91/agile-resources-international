@@ -157,6 +157,12 @@ const home = () => `
       </div>
     </section>
 
+    <section class="section testimonials-section" id="temoignages" hidden>
+      <p class="eyebrow">${isEnglish ? 'Experiences and support' : 'Parcours et accompagnement'}</p>
+      <h2>${isEnglish ? 'Testimonials' : 'Témoignages'}</h2>
+      <div class="testimonials-grid"></div>
+    </section>
+
     <img class="full-photo" src="${A}team.webp" alt="Équipe en réunion" loading="lazy" decoding="async">
   </main>
   ${cta({title:"Prêt à optimiser vos équipes ?", text:"Contactez nos consultants pour concevoir une stratégie d’embauche adaptée à vos ambitions professionnelles.", button:"Nous contacter"})}`;
@@ -361,17 +367,22 @@ const candidates = () => `
         <p>Présentez-nous votre parcours et vos ambitions. Votre candidature sera étudiée de manière confidentielle par nos consultants.</p>
         <p class="file-help">Formats acceptés : PDF, DOC ou DOCX · 5 Mo maximum.</p>
       </div>
-      <form action="/contact.php" method="post" enctype="multipart/form-data">
-        <input type="hidden" name="request_type" value="candidat">
-        <input class="hp" type="text" name="website" tabindex="-1" autocomplete="off">
-        <label>Nom et prénom<input name="name" required autocomplete="name"></label>
-        <label>Adresse e-mail<input name="email" type="email" required autocomplete="email"></label>
-        <label>Téléphone<input name="phone" type="tel" autocomplete="tel"></label>
-        <label>Votre domaine d’expertise<input name="company" placeholder="Ex. Ingénierie, finance, technologie…"></label>
-        <label>Votre message <span class="optional">(facultatif)</span><textarea name="message" rows="5" placeholder="Précisez le type d’opportunité recherché, votre mobilité ou vos disponibilités."></textarea></label>
-        <label class="file-field">Votre CV<input name="cv" type="file" accept=".pdf,.doc,.docx,application/pdf,application/msword,application/vnd.openxmlformats-officedocument.wordprocessingml.document" required></label>
-        <label class="consent"><input name="consent" type="checkbox" value="yes" required> J’accepte que mes informations et mon CV soient utilisés afin d’étudier ma candidature.</label>
-        <button class="button" type="submit">Envoyer mon CV</button>
+      <form id="candidate-form" action="/candidate-application.php" method="post" enctype="multipart/form-data">
+        <input type="hidden" name="lang" value="${language}">
+        <input type="hidden" name="csrf" value="">
+        <input class="hp" type="text" name="website" tabindex="-1" autocomplete="off" aria-hidden="true">
+        <label>${isEnglish ? 'Last name' : 'Nom'} *<input name="last_name" maxlength="80" required autocomplete="family-name"></label>
+        <label>${isEnglish ? 'First name' : 'Prénom'} *<input name="first_name" maxlength="80" required autocomplete="given-name"></label>
+        <label>${isEnglish ? 'Email address' : 'Adresse e-mail'} *<input name="email" type="email" maxlength="254" required autocomplete="email"></label>
+        <label>${isEnglish ? 'Phone' : 'Téléphone'}<input name="phone" type="tel" maxlength="40" autocomplete="tel"></label>
+        <label>${isEnglish ? 'Area of expertise' : 'Votre domaine d’expertise'}<input name="expertise" maxlength="180"></label>
+        <label>${isEnglish ? 'Message (optional)' : 'Votre message (facultatif)'}<textarea name="message" rows="5" maxlength="4000"></textarea></label>
+        <label class="file-field">${isEnglish ? 'Your CV — PDF, DOC or DOCX, maximum 5 MB' : 'Votre CV — PDF, DOC ou DOCX, 5 Mo maximum'} *<input name="cv" type="file" accept=".pdf,.doc,.docx" required></label>
+        <label class="consent"><input name="consent" type="checkbox" value="yes" required> ${isEnglish ? 'I agree that the ARI team may use my information and CV to review my application.' : 'J’accepte que l’équipe ARI utilise mes informations et mon CV afin d’étudier ma candidature.'}</label>
+        <p class="candidate-feedback" role="status" aria-live="polite"></p>
+        <button class="button" type="submit" disabled>${isEnglish ? 'Submit my application' : 'Envoyer ma candidature'}</button>
+        <button class="candidate-retry" type="button" hidden>${isEnglish ? 'Retry loading the form' : 'Réessayer de charger le formulaire'}</button>
+        <noscript>${isEnglish ? 'JavaScript is required to submit this secure form.' : 'Activez JavaScript pour déposer votre candidature via ce formulaire sécurisé.'}</noscript>
       </form>
     </section>
   </main>
