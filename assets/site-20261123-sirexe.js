@@ -18,6 +18,7 @@ const navItems = isEnglish ? [
   ["/candidats", "For Candidates"],
   ["/catalogue", "Training"],
   ["/reseau-experts", "Expert Network"],
+  ["/temoignages", "Testimonials"],
   ["/a-propos", "About Us"],
   ["/contact", "Contact Us"],
 ] : [
@@ -28,6 +29,7 @@ const navItems = isEnglish ? [
   ["/candidats", "Espace Candidats"],
   ["/catalogue", "Formations"],
   ["/reseau-experts", "Réseau d’experts"],
+  ["/temoignages", "Témoignages"],
   ["/a-propos", "À propos"],
   ["/contact", "Nous contacter"],
 ];
@@ -158,9 +160,12 @@ const home = () => `
     </section>
 
     <section class="section testimonials-section" id="temoignages" hidden>
-      <p class="eyebrow">${isEnglish ? 'Experiences and support' : 'Parcours et accompagnement'}</p>
-      <h2>${isEnglish ? 'Testimonials' : 'Témoignages'}</h2>
+      <p class="eyebrow">${isEnglish ? 'Testimonials' : 'Témoignages'}</p>
+      <h2>${isEnglish ? 'They share their experience' : 'Ils partagent leur expérience'}</h2>
+      <p class="testimonial-intro">${isEnglish ? 'Participants share what they took away from their ARI training.' : 'Des participantes reviennent sur ce que leur formation avec ARI leur a apporté.'}</p>
       <div class="testimonials-grid"></div>
+      <p class="testimonial-note" hidden></p>
+      <a class="button testimonials-more" href="${localPath('/temoignages')}">${isEnglish ? 'Discover all testimonials' : 'Découvrir tous les témoignages'} <span aria-hidden="true">→</span></a>
     </section>
 
     <img class="full-photo" src="${A}team.webp" alt="Équipe en réunion" loading="lazy" decoding="async">
@@ -516,7 +521,27 @@ const expertNetwork = () => `
     </section>
   </main>`;
 
-const pages = {"/sirexe-2026":() => window.ARISirexe.page(isEnglish, localPath),"/":home,"/industries":industries,"/entreprises":enterprises,"/candidats":candidates,"/catalogue":catalogue,"/reseau-experts":expertNetwork,"/services":services,"/a-propos":about,"/mot-du-president":president,"/mot-du-directeur-general":managingDirector,"/contact":contact};
+const testimonials = () => `
+  <main class="testimonials-page">
+    <section class="section testimonials-hero">
+      <p class="eyebrow">${isEnglish ? 'ARI experiences' : 'Les expériences ARI'}</p>
+      <h1>${isEnglish ? 'They share their experience' : 'Ils partagent leur expérience'}</h1>
+      <span class="title-rule"></span>
+      <p>${isEnglish ? 'Discover the experiences of people supported by ARI. Their feedback brings our work to life.' : 'Découvrez les expériences des personnes accompagnées par ARI. Leurs retours donnent un visage concret à nos actions.'}</p>
+    </section>
+    <section class="section testimonials-section testimonials-directory" aria-labelledby="testimonials-title" aria-busy="true">
+      <div class="testimonials-directory-heading"><div><p class="eyebrow">${isEnglish ? 'Training feedback' : 'Retours de formation'}</p>
+      <h2 id="testimonials-title">${isEnglish ? 'What participants took away' : 'Ce que les participantes en retiennent'}</h2></div>
+      <p>${isEnglish ? 'Understanding professional expectations, presenting skills and preparing the next steps in a career.' : 'Mieux comprendre les attentes professionnelles, valoriser ses compétences et préparer la suite de son parcours.'}</p></div>
+      <p class="testimonials-status" role="status">${isEnglish ? 'Loading testimonials…' : 'Chargement des témoignages…'}</p>
+      <div class="testimonials-grid"></div>
+      <p class="testimonial-note" hidden></p>
+      <button class="candidate-retry testimonial-retry" type="button" hidden>${isEnglish ? 'Try again' : 'Réessayer'}</button>
+    </section>
+    <section class="section testimonial-next-step"><div><p class="eyebrow">${isEnglish ? 'Your next step' : 'Et votre prochain pas ?'}</p><h2>${isEnglish ? 'Build your professional future with ARI' : 'Avancez dans votre parcours avec ARI'}</h2></div><a class="button" href="${localPath('/catalogue')}">${isEnglish ? 'Explore our training programmes' : 'Découvrir nos formations'}</a></section>
+  </main>`;
+
+const pages = {"/sirexe-2026":() => window.ARISirexe.page(isEnglish, localPath),"/":home,"/industries":industries,"/entreprises":enterprises,"/candidats":candidates,"/catalogue":catalogue,"/reseau-experts":expertNetwork,"/temoignages":testimonials,"/services":services,"/a-propos":about,"/mot-du-president":president,"/mot-du-directeur-general":managingDirector,"/contact":contact};
 const path = cleanPath();
 const trainingSlug = path.startsWith('/catalogue/') ? path.slice('/catalogue/'.length) : null;
 const trainingCourse = (window.ARI_TRAINING_COURSES || []).find(course => course.id === trainingSlug);
@@ -565,6 +590,9 @@ document.querySelector('meta[name="description"]')?.setAttribute("content", isEn
   ? "Agile Resources International — strategic international talent acquisition."
   : "Agile Resources International — acquisition stratégique de talents internationaux."
 );
+if (path === '/temoignages') {
+  document.querySelector('meta[name="description"]')?.setAttribute('content', isEnglish ? 'Read feedback from ARI training participants, with their portraits and experiences.' : 'Découvrez les retours des participantes aux formations ARI, leurs portraits et leurs expériences.');
+}
 if (trainingCourse || path === '/catalogue') {
   document.querySelector('meta[name="description"]')?.setAttribute('content', trainingCourse
     ? trainingCourse[isEnglish ? 'en' : 'fr'].description

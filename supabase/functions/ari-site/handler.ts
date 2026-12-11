@@ -130,14 +130,19 @@ export function createHandler(options: Options): (req: Request) => Promise<Respo
           data={base64:rows[0].cv_base64,extension:rows[0].cv_extension,mime:rows[0].cv_mime};break;
         }
         case 'testimonials_public':
-          data=await db('ari_testimonials?visible=eq.true&select=id,label,quote_fr,quote_en,is_fictional&order=sort_order.asc,id.asc&limit=24');break;
+          data=await db('ari_testimonials?visible=eq.true&select=id,label,quote_fr,quote_en,is_fictional,photo_path,context_fr,context_en,summary_fr,summary_en,video_reformulated&order=sort_order.asc,id.asc&limit=100');break;
         case 'testimonials_list':
           data=await db('ari_testimonials?select=*&order=sort_order.asc,id.asc&limit=100');break;
         case 'testimonial_save': {
           const label=text(input.label,120),quote_fr=text(input.quote_fr,1200),quote_en=text(input.quote_en ?? '',1200);
+          const photo_path=text(input.photo_path ?? '',200),context_fr=text(input.context_fr ?? '',180),context_en=text(input.context_en ?? '',180);
+          const summary_fr=text(input.summary_fr ?? '',400),summary_en=text(input.summary_en ?? '',400);
+          const video_reformulated=input.video_reformulated ?? false;
+          if((photo_path && !/^\/(?:assets\/testimonials\/[a-z0-9-]+\.webp|uploads\/testimonials\/[a-f0-9]{32}\.(?:jpg|png|webp))$/.test(photo_path)) || typeof video_reformulated!=='boolean')throw new Failure(400,'Portrait ou source invalide.');
           const order=Number(input.sort_order ?? 0);
           if(!label||!quote_fr||!Number.isInteger(order)||order<0||order>999||typeof input.visible!=='boolean'||typeof input.is_fictional!=='boolean')throw new Failure(400,'Témoignage invalide.');
-          const row={label,quote_fr,quote_en,is_fictional:input.is_fictional,visible:input.visible,sort_order:order,updated_at:new Date().toISOString()};
+          const extra=input.photo_path===undefined?{}:{photo_path,context_fr,context_en,summary_fr,summary_en,video_reformulated};
+          const row={label,quote_fr,quote_en,...extra,is_fictional:input.is_fictional,visible:input.visible,sort_order:order,updated_at:new Date().toISOString()};
           if(input.id){
             const rows=await db('ari_testimonials?id=eq.'+id(input.id),'PATCH',row,{Prefer:'return=representation'});
             if(!rows.length)throw new Failure(404,'Témoignage introuvable.');
