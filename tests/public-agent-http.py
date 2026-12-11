@@ -9,7 +9,7 @@ s,robots,h=get('/robots.txt');assert s==200 and 'text/plain' in h['Content-Type'
 s,xml,h=get('/sitemap.xml');assert s==200;ns={'s':'http://www.sitemaps.org/schemas/sitemap/0.9'};urls=[x.text for x in ET.fromstring(xml).findall('s:url/s:loc',ns)];assert len(urls)==46 and len(set(urls))==46
 all_types=set()
 for url in urls:
- path=url.removeprefix(canonical);s,html,h=get(path);assert s==200,(path,s);assert h.get('X-ARI-Public-Version')=='20261211-agent-1';assert len(re.findall(r'<h1(?:\s|>)',html,re.I))==1,path
+ path=url.removeprefix(canonical);s,html,h=get(path);assert s==200,(path,s);assert h.get('X-ARI-Public-Version','').startswith('20261211-agent-');assert len(re.findall(r'<h1(?:\s|>)',html,re.I))==1,path
  assert re.search(r'<title>[^<]+</title>',html);assert re.search(r'<meta name="description" content="[^"]+"',html);assert '<link rel="canonical" href="'+url+'">' in html
  ld=json.loads(re.search(r'<script type="application/ld\+json">(.*?)</script>',html,re.S)[1]);types={n['@type'] for n in ld['@graph']};all_types|=types;assert {'Organization','WebSite'}<=types
  assert 'mailto:contact@agileresources-intl.com' in html;assert 'Set-Cookie' not in h,path;assert len(re.sub('<[^>]+>',' ',html))>500,path

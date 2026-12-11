@@ -4,7 +4,7 @@
 
 `index.php` serves substantial HTML for every public French and English route. The existing JavaScript templates are compiled into `public-content/pages.json.gz` at build time. PHP adds each page’s metadata, canonical and language alternates, JSON-LD and discovery headers. JavaScript progressively enhances the existing HTML, preserving the forms, navigation and training selection.
 
-Testimonials are fetched and rendered on the server for each request. Editing or hiding a testimonial in the existing back-office therefore affects raw HTML and Markdown immediately, without rebuilding. A backend failure does not fall back to an outdated published testimonial. Public image overrides are applied without starting an administrator session.
+Testimonials are fetched and rendered on the server for each request. Editing or hiding a testimonial in the existing back-office therefore affects raw HTML and Markdown immediately, without rebuilding. A backend failure does not fall back to an outdated published testimonial. Public image overrides are applied without starting an administrator session. Public testimonial reads have a five-second timeout, so a slow backend cannot hold the whole page for the longer timeout used by private submissions.
 
 There are 46 public canonical pages, all listed in `sitemap.xml` with French/English alternates. The homepage, services, course programmes, experts, leadership, testimonials, contact and basic legal-information pages are included. Administrators, candidate records, CVs and form-processing endpoints are not published through these interfaces.
 

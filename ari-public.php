@@ -24,7 +24,7 @@ function ari_public_testimonials(): array {
     try {
         if (!defined('ARI_PRIVATE_DIR')) define('ARI_PRIVATE_DIR',dirname(__DIR__).'/ari-private');
         require_once __DIR__.'/admin/site-store.php';
-        $found = ari_site_db()->request(['action'=>'testimonials_public']);
+        $found = ari_site_db(5)->request(['action'=>'testimonials_public']);
         $rows = array_values(array_filter($found,static fn($r)=>is_array($r)&&isset($r['label'],$r['quote_fr'],$r['id'])));
     } catch (Throwable $e) { $rows = []; }
     return $rows;

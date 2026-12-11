@@ -3,7 +3,8 @@ declare(strict_types=1);
 require_once __DIR__ . '/training-signing.php';
 final class AriSiteStore {
     private ?Closure $transport;
-    public function __construct(?Closure $transport = null) { $this->transport = $transport; }
+    private int $timeout;
+    public function __construct(?Closure $transport = null, int $timeout = 45) { $this->transport = $transport; $this->timeout = max(1,min(45,$timeout)); }
     public function request(array $payload): array {
         $payload['scope'] = 'ari-site-v1';
         $body = json_encode($payload, JSON_THROW_ON_ERROR | JSON_UNESCAPED_UNICODE | JSON_UNESCAPED_SLASHES);
@@ -13,7 +14,7 @@ final class AriSiteStore {
         $response = '';
         $curl = curl_init('https://urorvrgyxjbtivirtbpm.supabase.co/functions/v1/ari-site');
         curl_setopt_array($curl, [CURLOPT_POST=>true,CURLOPT_POSTFIELDS=>$body,CURLOPT_HTTPHEADER=>$headers,
-            CURLOPT_CONNECTTIMEOUT=>10,CURLOPT_TIMEOUT=>45,CURLOPT_FOLLOWLOCATION=>false,
+            CURLOPT_CONNECTTIMEOUT=>min(10,$this->timeout),CURLOPT_TIMEOUT=>$this->timeout,CURLOPT_FOLLOWLOCATION=>false,
             CURLOPT_SSL_VERIFYPEER=>true,CURLOPT_SSL_VERIFYHOST=>2,
             CURLOPT_WRITEFUNCTION=>static function($h,string $chunk) use (&$response): int {
                 if(strlen($response)+strlen($chunk)>10*1024*1024) return 0;
@@ -29,7 +30,7 @@ final class AriSiteStore {
         return $data;
     }
 }
-function ari_site_db(): AriSiteStore { return new AriSiteStore(); }
+function ari_site_db(int $timeout = 45): AriSiteStore { return new AriSiteStore(null,$timeout); }
 
 function ari_candidate_fields(array $input): array {
     $result=[];

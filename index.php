@@ -2,7 +2,7 @@
 declare(strict_types=1);
 require __DIR__.'/ari-public.php';
 header('X-Content-Type-Options: nosniff');
-header('X-ARI-Public-Version: 20261211-agent-1');
+header('X-ARI-Public-Version: 20261211-agent-2');
 $method=$_SERVER['REQUEST_METHOD']??'GET';
 if(!in_array($method,['GET','HEAD'],true)){http_response_code(405);header('Allow: GET, HEAD');exit;}
 $raw=parse_url($_SERVER['REQUEST_URI']??'/',PHP_URL_PATH)?:'/';
