@@ -1,6 +1,7 @@
 <?php
 declare(strict_types=1);
 header('Content-Type: application/json; charset=UTF-8');
+header('X-ARI-Candidate-Version: 20261211-3');
 header('Cache-Control: no-store, private');header('X-Content-Type-Options: nosniff');header('X-Frame-Options: DENY');
 function candidate_reply(int $status,array $data): void {http_response_code($status);echo json_encode($data,JSON_THROW_ON_ERROR|JSON_UNESCAPED_UNICODE);exit;}
 if((int)($_SERVER['CONTENT_LENGTH']??0)>7*1024*1024)candidate_reply(413,['message'=>'Le CV doit faire au maximum 5 Mo.']);
@@ -9,6 +10,7 @@ session_set_cookie_params(['lifetime'=>0,'path'=>'/candidate-application.php','s
 session_start();
 require __DIR__.'/admin/bootstrap.php';
 require __DIR__.'/admin/site-store.php';
+require __DIR__.'/admin/candidate-notifications.php';
 $en=($_POST['lang']??$_GET['lang']??'')==='en';
 try {
     if(($_SERVER['REQUEST_METHOD']??'GET')==='GET'){
@@ -37,6 +39,7 @@ try {
     if(($rate['allowed']??false)!==true)candidate_reply(429,['message'=>$en?'Too many attempts. Please try again later.':'Trop de tentatives. Réessayez plus tard.']);
     $result=$store->request(array_merge($fields,$upload,['action'=>'candidate_submit','submission_key'=>$_SESSION['candidate_submission']]));
     $_SESSION['candidate_complete']=true;
+    ari_candidate_notify(static fn(array $p): array => $store->request($p),(int)$result['id']);
     // Keep the submission key for POST retries; a newly opened form gets a new dossier key.
     candidate_reply(200,['ok'=>true,'message'=>$en?'Your application and CV have been received securely by the ARI team.':'Votre candidature et votre CV ont bien été enregistrés. L’équipe ARI pourra consulter votre dossier de manière confidentielle.']);
 } catch(InvalidArgumentException $e){

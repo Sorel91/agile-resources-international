@@ -5,6 +5,7 @@ header('Cache-Control: no-store, private');header('X-Content-Type-Options: nosni
 header("Content-Security-Policy: default-src 'self'; form-action 'self'; frame-ancestors 'none'; base-uri 'none'");
 if(!ari_is_authenticated()){header('Location: /admin/',true,303);exit;}
 require __DIR__.'/site-store.php';
+require __DIR__.'/candidate-notifications.php';
 $e='ari_escape';$error='';$rows=[];
 $filters=[];
 foreach(['last_name'=>80,'first_name'=>80,'date_from'=>10,'date_to'=>10] as $k=>$max)$filters[$k]=substr(trim(is_string($_GET[$k]??null)?$_GET[$k]:''),0,$max);
@@ -22,6 +23,7 @@ try {
         header('Content-Type: '.$types[$ext]);header('Content-Disposition: attachment; filename="cv-candidature-'.$id.'.'.$ext.'"');header('Content-Length: '.strlen($bytes));
         echo $bytes;exit;
     }
+    ari_candidate_retry_notifications(static fn(array $p): array => $db->request($p));
     $rows=$db->request(array_merge($filters,['action'=>'candidate_list','offset'=>$page*50]));
 } catch(Throwable $ex){
     if(isset($_GET['cv'])){http_response_code(404);exit('CV indisponible.');}
@@ -43,6 +45,8 @@ try {
 <?php if(!$error&&!$rows):?><p class="panel">Aucune candidature pour ces filtres.</p><?php endif;?>
 <?php foreach($rows as $row):?><article class="panel application-card">
 <h2><?= $e((string)$row['first_name'].' '.(string)$row['last_name']) ?></h2>
+<?php if(($row['source_type']??'')==='mail_import'):?><p class="application-origin">Import depuis la boîte contact · Date d’origine conservée</p><?php endif;?>
+<?php if(!empty($row['name_needs_review'])):?><p class="notice">Nom et prénom à vérifier — saisie d’origine : <?= $e((string)($row['full_name_original']??'')) ?></p><?php endif;?>
 <p><strong>Date de soumission :</strong> <?= $e(gmdate('d/m/Y H:i',strtotime((string)$row['created_at']))) ?> UTC</p>
 <dl><div><dt>E-mail</dt><dd><?= $e((string)$row['email']) ?></dd></div><div><dt>Téléphone</dt><dd><?= $e((string)$row['phone']) ?></dd></div><div><dt>Expertise</dt><dd><?= $e((string)$row['expertise']) ?></dd></div></dl>
 <?php if($row['message']!==''):?><details><summary>Lire le message</summary><p class="application-message"><?= $e((string)$row['message']) ?></p></details><?php endif;?>
