@@ -21,3 +21,15 @@ Appliquer dans l’ordre les migrations `candidate-mail-import.sql`, `candidate-
 Tests : `tests/candidate-notifications.php` vérifie le destinataire, le lien, l’absence de CV, les nouvelles tentatives et les échecs non bloquants. `tests/candidate-notifications.sql` vérifie la réservation atomique, la nouvelle tentative après échec, l’absence de renvoi après succès et les permissions, dans une transaction annulée.
 
 Après reprise, vérifier le nombre de dossiers, tous les SHA-256, les filtres, les dates, la lecture réservée à l’équipe et l’absence d’alertes pour les imports. Le contrôle du dépôt public avec un CV fictif et celui de l’alerte doivent être effectués après la publication Hostinger ; retirer ensuite le dossier fictif, tout en conservant son compte rendu de test sans données réelles.
+
+## Résultat vérifié en production le 11 décembre 2026
+
+- Fonction `ari-site` version 4 active ; publication Hostinger confirmée par l’en-tête `20261211-3` et par le parcours public.
+- 35 candidatures importées à partir de 37 messages, avec 35 dates d’origine et 35 CV vérifiés par SHA-256. Les 37 messages sources sont rattachés aux dossiers ; les copies de CV dans la table de préparation ont été effacées.
+- Un doublon exact a été rattaché au dossier initial ; l’envoi avec fichier vide a été rattaché à l’envoi valide ultérieur du même candidat.
+- 35 téléchargements réels depuis le back-office connecté ont été contrôlés : les 35 fichiers sont identiques aux pièces jointes récupérées. La session native à code temporaire a été fermée et son cookie local supprimé.
+- Les filtres nom/prénom et date d’origine ont été vérifiés via le back-office en ligne. Le rendu de la liste réelle a été contrôlé à 320, 390 et 1440 px, sans débordement horizontal.
+- Un dépôt fictif puis le renvoi du même formulaire ont produit une seule candidature et une seule notification reçue dans la boîte contact, sans pièce jointe et sans coordonnées de candidat. La réservation en base indique une tentative acceptée. Le dossier fictif a ensuite été supprimé.
+- Les accès anonymes aux téléchargements redirigent vers la connexion et ne renvoient aucune pièce jointe. Les droits de lecture directs sur les tables privées restent refusés aux rôles publics.
+- Aucune notification individuelle n’a été créée pour les imports. Les e-mails d’origine n’ont pas été déplacés ni supprimés.
+- Trois découpages nom/prénom restent signalés pour vérification dans le back-office, avec la saisie d’origine affichée.

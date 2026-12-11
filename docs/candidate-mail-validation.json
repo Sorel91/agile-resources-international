@@ -1,0 +1,27 @@
+{
+  "authenticated_downloads": 35,
+  "sha256_matches": 35,
+  "name_firstname_filter": true,
+  "original_date_filter": true,
+  "names_flagged": 3,
+  "session_closed": true,
+  "date": "2026-12-11",
+  "imported_applications": 35,
+  "source_messages": 37,
+  "exact_duplicate_messages": 1,
+  "invalid_attachment_replaced": 1,
+  "original_dates_preserved": 35,
+  "notification_received": true,
+  "notification_attachment_count": 0,
+  "notifications_after_submission_and_retry": 1,
+  "import_notifications": 0,
+  "hostinger_candidate_version": "20261211-3",
+  "edge_function_version": 4,
+  "test_application_removed": true,
+  "anonymous_download_blocked": true,
+  "verified_layout_widths": [
+    320,
+    390,
+    1440
+  ]
+}
