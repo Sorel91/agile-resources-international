@@ -1,6 +1,13 @@
 Options -Indexes
+DirectoryIndex index.php index.html
+AddType text/plain .txt
+AddType text/markdown .md
+AddType application/xml .xml
+AddType application/json .json
 RewriteEngine On
 RewriteBase /
+RewriteRule ^index\.html$ / [R=308,L]
+RewriteRule ^mcp/?$ mcp.php [L]
 RewriteCond %{REQUEST_FILENAME} !-f
 RewriteCond %{REQUEST_FILENAME} !-d
-RewriteRule . /index.html [L]
+RewriteRule . /index.php [L]

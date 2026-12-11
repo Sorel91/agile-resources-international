@@ -1,0 +1,32 @@
+name: Public site and agent interfaces
+on:
+  push:
+    branches: [main]
+    paths: ['index.*', '.htaccess', 'ari-*.php', 'mcp.php', 'assets/site*.js', 'assets/agent*', 'public-content/**', '.well-known/**', 'robots.txt', 'llms.txt', 'sitemap.xml', 'tools/build-public-content.*', 'tests/public-agent*', 'tests/run-public-agent-checks.py', 'tests/verify-public-build.py']
+  pull_request:
+    paths: ['index.*', '.htaccess', 'ari-*.php', 'mcp.php', 'assets/site*.js', 'assets/agent*', 'public-content/**', '.well-known/**', 'robots.txt', 'llms.txt', 'sitemap.xml', 'tools/build-public-content.*', 'tests/public-agent*', 'tests/run-public-agent-checks.py', 'tests/verify-public-build.py']
+permissions:
+  contents: read
+jobs:
+  public-content:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '24'
+      - name: Install PHP CLI
+        run: |
+          sudo apt-get update -qq
+          sudo apt-get install -y php-cli
+      - name: Check public code and generated content
+        run: |
+          php -l index.php
+          php -l ari-public.php
+          php -l ari-agent-api.php
+          php -l mcp.php
+          node --check assets/site.js
+          node --check assets/agent-tools.js
+          python3 tests/verify-public-build.py
+      - name: Test isolated HTTP and MCP interfaces
+        run: python3 tests/run-public-agent-checks.py

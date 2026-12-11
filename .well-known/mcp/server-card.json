@@ -1,0 +1,46 @@
+{
+  "$schema": "https://static.modelcontextprotocol.io/schemas/v1/server-card.schema.json",
+  "name": "com.agileresources-intl/public-content",
+  "title": "ARI Public Information",
+  "version": "1.0.0",
+  "description": "Public ARI information: recruitment services, HR consulting, training and contact details.",
+  "websiteUrl": "https://agileresources-intl.com",
+  "remotes": [
+    {
+      "type": "streamable-http",
+      "url": "https://agileresources-intl.com/mcp",
+      "supportedProtocolVersions": [
+        "2025-11-25"
+      ]
+    }
+  ],
+  "protocolVersion": "2025-11-25",
+  "serverInfo": {
+    "name": "com.agileresources-intl/public-content",
+    "title": "ARI Public Information",
+    "version": "1.0.0"
+  },
+  "transport": {
+    "type": "streamable-http",
+    "endpoint": "https://agileresources-intl.com/mcp"
+  },
+  "capabilities": {
+    "tools": {
+      "listChanged": false
+    },
+    "resources": {
+      "subscribe": false,
+      "listChanged": false
+    }
+  },
+  "authentication": {
+    "required": false,
+    "schemes": []
+  },
+  "_meta": {
+    "com.agileresources-intl/access": {
+      "readOnly": true,
+      "scope": "Public website pages only; applications and CVs are excluded."
+    }
+  }
+}

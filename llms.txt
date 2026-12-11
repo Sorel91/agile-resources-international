@@ -1,0 +1,43 @@
+# Agile Resources International (ARI)
+
+> Recruitment, human resources consulting and training in Côte d’Ivoire, West Africa and internationally. Public information is available in French and English.
+
+## Key pages
+- [ARI au SIREXE 2026](https://agileresources-intl.com/sirexe-2026): Retour sur notre présence au salon des mines, du pétrole et de l’énergie, à travers des échanges et des moments de vie du salon.
+- [Acquisition stratégique de talents internationaux](https://agileresources-intl.com/): Agile Resources International met à votre disposition un réseau mondial de professionnels hautement qualifiés. Nous accompagnons les organisations exigeantes…
+- [Une expertise dédiée aux talents rares](https://agileresources-intl.com/industries): Pour répondre aux exigences des industries de pointe, nous mobilisons des consultants experts, capables d’identifier les compétences techniques les plus rares et…
+- [Identifiez les talents qui feront la différence](https://agileresources-intl.com/entreprises): ARI simplifie vos recrutements stratégiques en identifiant rapidement des profils qualifiés, expérimentés et adaptés à vos exigences. De l’expertise technique au…
+- [Votre expertise, de nouvelles perspectives](https://agileresources-intl.com/candidats): ARI vous accompagne dans votre évolution professionnelle en vous connectant à des opportunités adaptées à vos compétences, votre expérience et vos ambitions.
+- [Faire grandir les talents.Faire avancer l’entreprise.](https://agileresources-intl.com/catalogue): Sept programmes pour développer le potentiel des cadres, renforcer le leadership et construire des équipes performantes. Un catalogue pensé à partir de vos enjeux.
+- [Notre réseau d’experts](https://agileresources-intl.com/reseau-experts): Découvrez les professionnels qui mettent leurs expertises complémentaires au service des projets de nos clients.
+- [Ils partagent leur expérience](https://agileresources-intl.com/temoignages): Découvrez les expériences des personnes accompagnées par ARI. Leurs retours donnent un visage concret à nos actions.
+- [Des expertises adaptées à chaque secteur](https://agileresources-intl.com/services): Découvrez nos solutions de recrutement, de mobilité internationale, de conseil RH et d’accompagnement opérationnel.
+- [Une nouvelle vision du capital humain](https://agileresources-intl.com/a-propos): Née de la volonté d’offrir une véritable alternative aux cabinets de recrutement traditionnels, ARI accompagne les organisations d’envergure dans la gestion de…
+- [Le mot du président](https://agileresources-intl.com/mot-du-president): De nombreux dirigeants consacrent l’essentiel de leur énergie au fonctionnement quotidien de leur entreprise, au détriment de la stratégie de croissance censée…
+- [Le mot du directeur général](https://agileresources-intl.com/mot-du-directeur-general): ARI cultive une obsession pour l’excellence. Nous apportons à votre organisation un accompagnement RH sur mesure, entièrement adapté à votre structure, vos…
+- [Identification à l’échelle internationale](https://agileresources-intl.com/contact): Que vous soyez un directeur des ressources humaines confronté à des pénuries de compétences critiques, ou un cadre dirigeant en quête d’une nouvelle opportunité…
+- [Mentions légales](https://agileresources-intl.com/mentions-legales): Ce site présente les activités d’Agile Resources International (ARI), cabinet de recrutement, de conseil en ressources humaines et de formation.
+- [Conditions d’utilisation](https://agileresources-intl.com/conditions-utilisation): Le site permet de découvrir les services, les formations, les experts et les actualités d’Agile Resources International. Pour préciser les modalités d’une…
+- [Confidentialité](https://agileresources-intl.com/confidentialite): Les informations transmises par les formulaires servent à répondre à votre demande, à étudier votre candidature ou à traiter votre demande de formation.
+
+## Training programmes
+- [Ascension professionnelle](https://agileresources-intl.com/catalogue/ascension-professionnelle.md): Développer les compétences, postures et stratégies permettant de se positionner efficacement pour une promotion et une progression rapide au sein de l’organisation.
+- [Gestion des conflits interpersonnels](https://agileresources-intl.com/catalogue/gestion-conflits-interpersonnels.md): Maîtriser les techniques de résolution de conflits afin de préserver un environnement de travail sain, collaboratif et performant.
+- [Construction de son identité professionnelle – Personal Branding](https://agileresources-intl.com/catalogue/identite-professionnelle-personal-branding.md): Affirmer une identité professionnelle forte, cohérente et visible pour se distinguer dans l’entreprise et renforcer son influence.
+- [Sélection d’un leader performant](https://agileresources-intl.com/catalogue/selection-leader-performant.md): Identifier les critères essentiels pour choisir le leader le mieux adapté aux besoins d’une équipe et aux objectifs stratégiques de l’entreprise.
+- [Intégration d’un leader dans une nouvelle équipe](https://agileresources-intl.com/catalogue/integration-leader-nouvelle-equipe.md): Assurer une transition fluide et réussie lors de l’arrivée d’un leader dans une équipe existante.
+- [Redressement d’une équipe dysfonctionnelle](https://agileresources-intl.com/catalogue/redressement-equipe-dysfonctionnelle.md): Diagnostiquer les causes de la dysfonction et appliquer des leviers de transformation pour restaurer l’efficacité collective.
+- [Création d’une équipe performante](https://agileresources-intl.com/catalogue/creation-equipe-performante.md): Définir les fondations d’une équipe hautement performante, de la conception du modèle opérationnel jusqu’à l’exécution.
+
+## English
+- [English website](https://agileresources-intl.com/en): English services and navigation.
+
+## Agent interfaces
+- [Sitemap](https://agileresources-intl.com/sitemap.xml): All public canonical French and English pages.
+- [MCP Server Card](https://agileresources-intl.com/.well-known/mcp/server-card.json): Public read-only MCP connection details.
+- [Homepage in Markdown](https://agileresources-intl.com/index.md): A compact public homepage.
+
+## Contact
+- [Contact ARI](mailto:contact@agileresources-intl.com): General enquiries.
+
+Only public pages are exposed through agent tools. Applications, CVs and administration require authorised access. Markdown is also available by sending Accept: text/markdown to a public page URL.

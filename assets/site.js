@@ -71,15 +71,18 @@ const footer = () => `
       <p>${isEnglish ? "Your trusted partner for efficient, agile <br>and international talent sourcing." : "Votre partenaire de confiance pour un sourcing <br>efficace, agile et international."}</p>
     </div>
     <div>
-      <h4>${isEnglish ? "NAVIGATION" : "NAVIGATION"}</h4>
+      <h2 class="footer-heading">${isEnglish ? "NAVIGATION" : "NAVIGATION"}</h2>
       ${navItems.filter(([href]) => href !== "/contact").map(([href, label]) => `<a href="${localPath(href)}">${label.toUpperCase()}</a>`).join("\n")}
       <a href="${localPath('/sirexe-2026')}">${isEnglish ? 'ARI AT SIREXE 2026' : 'ARI AU SIREXE 2026'}</a>
+      <a href="${localPath('/mentions-legales')}">${isEnglish ? 'LEGAL INFORMATION' : 'MENTIONS LÉGALES'}</a>
+      <a href="${localPath('/conditions-utilisation')}">${isEnglish ? 'TERMS OF USE' : 'CONDITIONS D’UTILISATION'}</a>
+      <a href="${localPath('/confidentialite')}">${isEnglish ? 'PRIVACY' : 'CONFIDENTIALITÉ'}</a>
       <a href="${localPath('/mot-du-president')}">${isEnglish ? 'A WORD FROM THE PRESIDENT' : 'LE MOT DU PRÉSIDENT'}</a>
       <a href="${localPath('/mot-du-directeur-general')}">${isEnglish ? 'A WORD FROM THE MANAGING DIRECTOR' : 'LE MOT DU DIRECTEUR GÉNÉRAL'}</a>
     </div>
     <div>
-      <h4>${isEnglish ? "CONTACT US" : "NOUS CONTACTER"}</h4>
-      <a class="footer-contact-link" href="${localPath("/contact")}">contact@agileresources-intl.com</a>
+      <h2 class="footer-heading">${isEnglish ? "CONTACT US" : "NOUS CONTACTER"}</h2>
+      <a class="footer-contact-link" href="mailto:contact@agileresources-intl.com">contact@agileresources-intl.com</a>
       <p>${isEnglish ? "Côte d’Ivoire · West Africa · International" : "Côte d’Ivoire · Afrique de l’Ouest · International"}</p>
     </div>
     <div class="footer-bottom">
@@ -539,12 +542,33 @@ const testimonials = () => `
     <section class="section testimonial-next-step"><div><p class="eyebrow">${isEnglish ? 'Your next step' : 'Et votre prochain pas ?'}</p><h2>${isEnglish ? 'Build your professional future with ARI' : 'Avancez dans votre parcours avec ARI'}</h2></div><a class="button" href="${localPath('/catalogue')}">${isEnglish ? 'Explore our training programmes' : 'Découvrir nos formations'}</a></section>
   </main>`;
 
-const pages = {"/sirexe-2026":() => window.ARISirexe.page(isEnglish, localPath),"/":home,"/industries":industries,"/entreprises":enterprises,"/candidats":candidates,"/catalogue":catalogue,"/reseau-experts":expertNetwork,"/temoignages":testimonials,"/services":services,"/a-propos":about,"/mot-du-president":president,"/mot-du-directeur-general":managingDirector,"/contact":contact};
+const legalContent = {
+  '/mentions-legales': {
+    fr: ['Mentions légales', ['Éditeur du site', 'Ce site présente les activités d’Agile Resources International (ARI), cabinet de recrutement, de conseil en ressources humaines et de formation.'], ['Contact', 'Pour toute question relative au site ou à ses contenus :'], ['Direction', 'Alpha Touré, président. Youssouf Camara, directeur général.'], ['Hébergement', 'Le site est hébergé chez Hostinger. Les informations sur cet hébergeur sont disponibles sur son site officiel.']],
+    en: ['Legal information', ['Website publisher', 'This website presents the activities of Agile Resources International (ARI), a recruitment, human resources consulting and training firm.'], ['Contact', 'For questions about this website or its content:'], ['Leadership', 'Alpha Touré, President. Youssouf Camara, Managing Director.'], ['Hosting', 'The website is hosted by Hostinger. Information about the hosting provider is available on its official website.']]
+  },
+  '/conditions-utilisation': {
+    fr: ['Conditions d’utilisation', ['Objet du site', 'Le site permet de découvrir les services, les formations, les experts et les actualités d’Agile Resources International. Pour préciser les modalités d’une prestation, prenez contact avec l’équipe ARI.'], ['Prise de contact', 'Utilisez le formulaire de contact pour présenter un besoin. Les candidatures spontanées se déposent dans l’espace Candidats et les demandes de formation depuis le catalogue.'], ['Contenus et liens', 'Les contenus présentent l’activité d’ARI. Les liens vers des sites tiers permettent de consulter des informations complémentaires sur ces sites.'], ['Questions', 'Pour signaler une erreur ou poser une question sur l’utilisation du site :']],
+    en: ['Terms of use', ['Purpose of the website', 'This website introduces Agile Resources International’s services, training programmes, experts and news. Contact the ARI team to discuss the arrangements for a service.'], ['Getting in touch', 'Use the contact form to describe your needs. Submit spontaneous applications through the Candidates area and training enquiries through the catalogue.'], ['Content and links', 'The content describes ARI’s activities. Links to third-party websites provide access to additional information on those websites.'], ['Questions', 'To report an error or ask a question about using the website:']]
+  },
+  '/confidentialite': {
+    fr: ['Confidentialité', ['Demandes et candidatures', 'Les informations transmises par les formulaires servent à répondre à votre demande, à étudier votre candidature ou à traiter votre demande de formation.'], ['Accès aux dossiers', 'Les candidatures et leurs CV sont enregistrés dans un espace réservé à l’équipe ARI habilitée. Les notifications adressées à l’équipe ne contiennent pas de CV en pièce jointe.'], ['Votre interlocuteur', 'Pour toute question concernant vos informations ou pour demander leur mise à jour ou leur suppression, écrivez à l’équipe ARI :']],
+    en: ['Privacy', ['Enquiries and applications', 'Information submitted through the forms is used to respond to your enquiry, review your application or process your training enquiry.'], ['Access to applications', 'Applications and CVs are stored in an area restricted to authorised ARI team members. Notifications sent to the team do not include CV attachments.'], ['Your point of contact', 'For questions about your information or to request an update or deletion, contact the ARI team:']]
+  }
+};
+const legalPage = route => {
+  const [title, ...sections] = legalContent[route][language];
+  return `<main><section class="section legal-content"><p class="eyebrow">Agile Resources International</p><h1>${title}</h1><span class="title-rule"></span>${sections.map(([heading,copy])=>`<section><h2>${heading}</h2><p>${copy}</p></section>`).join('')}<p><a href="mailto:contact@agileresources-intl.com">contact@agileresources-intl.com</a></p>${route==='/mentions-legales'?'<p><a href="https://www.hostinger.com/legal" rel="external">Hostinger — '+(isEnglish?'legal information':'informations légales')+'</a></p>':''}</section></main>`;
+};
+
+const pages = {"/sirexe-2026":() => window.ARISirexe.page(isEnglish, localPath),"/":home,"/industries":industries,"/entreprises":enterprises,"/candidats":candidates,"/catalogue":catalogue,"/reseau-experts":expertNetwork,"/temoignages":testimonials,"/services":services,"/a-propos":about,"/mot-du-president":president,"/mot-du-directeur-general":managingDirector,"/contact":contact,"/mentions-legales":()=>legalPage("/mentions-legales"),"/conditions-utilisation":()=>legalPage("/conditions-utilisation"),"/confidentialite":()=>legalPage("/confidentialite")};
 const path = cleanPath();
 const trainingSlug = path.startsWith('/catalogue/') ? path.slice('/catalogue/'.length) : null;
 const trainingCourse = (window.ARI_TRAINING_COURSES || []).find(course => course.id === trainingSlug);
 const render = pages[path] || (trainingCourse ? () => window.ARITraining.detail(trainingSlug, isEnglish, localPath) : () => `<main>${detailHero("Erreur 404", "Cette page n’existe pas", "La page demandée est introuvable.")}<section class="section"><a class="button" href="/">Retour à l’accueil</a></section></main>`);
-document.getElementById("app").innerHTML = `${header(path)}${render()}${footer()}`;
+if (!document.documentElement.hasAttribute("data-ari-rendered") || !document.getElementById("app").children.length) {
+  document.getElementById("app").innerHTML = `${header(path)}${render()}${footer()}`;
+}
 document.documentElement.lang = language;
 
 if (isEnglish) {
@@ -570,6 +594,8 @@ if (isEnglish) {
   document.querySelectorAll('a[href^="/"]').forEach((link) => {
     const target = link.getAttribute("href");
     if (!target || link.closest(".language-switcher") || target.startsWith("/en") || target.startsWith("/admin")) return;
+    const targetPath = target.split(/[?#]/)[0];
+    if (!pages[targetPath] && !targetPath.startsWith("/catalogue/")) return;
     link.setAttribute("href", target === "/" ? "/en" : `/en${target}`);
   });
 
@@ -582,6 +608,7 @@ if (isEnglish) {
   });
 }
 
+if (!document.documentElement.hasAttribute('data-ari-rendered')) {
 const notFoundTitle = isEnglish ? "Page not found" : "Page introuvable";
 document.title = `${path === "/" ? "Agile Resources International" : trainingCourse ? trainingCourse[isEnglish ? 'en' : 'fr'].title : path === "/services" ? (isEnglish ? 'Our Services' : 'Nos services') : path === "/mot-du-president" ? (isEnglish ? "A word from the President" : "Le mot du président") : path === "/mot-du-directeur-general" ? (isEnglish ? "A word from the Managing Director" : "Le mot du directeur général") : navItems.find(([p])=>p===path)?.[1] || notFoundTitle} — ARI`;
 document.querySelector('meta[name="description"]')?.setAttribute("content", isEnglish
@@ -595,6 +622,8 @@ if (trainingCourse || path === '/catalogue') {
   document.querySelector('meta[name="description"]')?.setAttribute('content', trainingCourse
     ? trainingCourse[isEnglish ? 'en' : 'fr'].description
     : (isEnglish ? 'Explore ARI’s seven corporate training programmes for professionals, managers and leaders. Select programmes and request a tailored proposal.' : 'Découvrez les sept formations ARI pour cadres, managers et dirigeants. Explorez les programmes, composez votre sélection et demandez une proposition adaptée.'));
+}
+
 }
 
 const adminImages = window.ARI_ADMIN_SETTINGS?.images || {};

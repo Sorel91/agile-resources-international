@@ -1,0 +1,1 @@
+{"name":"ari-public-content-build","version":"1.0.0","private":true,"scripts":{"build":"python3 build-public-content.py"},"devDependencies":{"playwright":"1.62.1"}}

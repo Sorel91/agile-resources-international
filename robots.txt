@@ -1,0 +1,13 @@
+User-agent: *
+Content-Signal: search=yes, ai-train=no
+Allow: /
+Disallow: /admin/
+Disallow: /candidate-application.php
+Disallow: /contact.php
+Disallow: /training-registration.php
+Disallow: /training-public-key.php
+Disallow: /tests/
+Disallow: /tools/
+Disallow: /supabase/
+
+Sitemap: https://agileresources-intl.com/sitemap.xml
