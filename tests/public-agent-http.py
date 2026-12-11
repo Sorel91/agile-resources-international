@@ -1,26 +1,35 @@
 """Read-only checks against a local or published ARI public site; never submit forms."""
-import argparse,json,re,urllib.request,urllib.error,xml.etree.ElementTree as ET
+import argparse,json,re,urllib.request,urllib.error,xml.etree.ElementTree as ET,concurrent.futures,time
 p=argparse.ArgumentParser();p.add_argument('base');a=p.parse_args();base=a.base.rstrip('/');canonical='https://agileresources-intl.com'
 def get(path,headers=None,method='GET',data=None):
- try:
-  r=urllib.request.urlopen(urllib.request.Request(base+path,data=data,headers=headers or {},method=method),timeout=40);return r.status,r.read().decode(),r.headers
- except urllib.error.HTTPError as e:return e.code,e.read().decode(),e.headers
+ for attempt in range(3):
+  try:
+   r=urllib.request.urlopen(urllib.request.Request(base+path,data=data,headers=headers or {},method=method),timeout=40);return r.status,r.read().decode(),r.headers
+  except urllib.error.HTTPError as e:
+   body=e.read().decode()
+   if e.code not in [502,503,504] or attempt==2:return e.code,body,e.headers
+  except (TimeoutError,urllib.error.URLError):
+   if attempt==2:raise
+  print('Retrying transient response:',method,path,flush=True);time.sleep(1)
 s,robots,h=get('/robots.txt');assert s==200 and 'text/plain' in h['Content-Type'];assert 'Content-Signal: search=yes, ai-train=no' in robots;assert 'Sitemap: '+canonical+'/sitemap.xml' in robots
 s,xml,h=get('/sitemap.xml');assert s==200;ns={'s':'http://www.sitemaps.org/schemas/sitemap/0.9'};urls=[x.text for x in ET.fromstring(xml).findall('s:url/s:loc',ns)];assert len(urls)==46 and len(set(urls))==46
 all_types=set()
-for url in urls:
+def check_page(url):
  path=url.removeprefix(canonical);s,html,h=get(path);assert s==200,(path,s);assert h.get('X-ARI-Public-Version','').startswith('20261211-agent-');assert len(re.findall(r'<h1(?:\s|>)',html,re.I))==1,path
  assert re.search(r'<title>[^<]+</title>',html);assert re.search(r'<meta name="description" content="[^"]+"',html);assert '<link rel="canonical" href="'+url+'">' in html
- ld=json.loads(re.search(r'<script type="application/ld\+json">(.*?)</script>',html,re.S)[1]);types={n['@type'] for n in ld['@graph']};all_types|=types;assert {'Organization','WebSite'}<=types
+ ld=json.loads(re.search(r'<script type="application/ld\+json">(.*?)</script>',html,re.S)[1]);types={n['@type'] for n in ld['@graph']};assert {'Organization','WebSite'}<=types
  assert 'mailto:contact@agileresources-intl.com' in html;assert 'Set-Cookie' not in h,path;assert len(re.sub('<[^>]+>',' ',html))>500,path
  if path not in ['/','/en']:assert 'BreadcrumbList' in types
  if '/catalogue/' in path:assert 'Course' in types
- s,md,mh=get(path,{'Accept':'text/markdown'});assert s==200 and mh['Content-Type'].startswith('text/markdown'),path;assert re.search(r'^# ',md,re.M);assert '<!doctype' not in md.lower();assert 'Accept' in mh.get('Vary','');assert 'text/markdown' in mh.get('Link','') and '/llms.txt' in mh.get('Link','')
+ s,md,mh=get(path,{'Accept':'text/markdown'});assert s==200 and mh['Content-Type'].startswith('text/markdown'),(path,s,mh.get('Content-Type'));assert re.search(r'^# ',md,re.M);assert '<!doctype' not in md.lower();assert 'Accept' in mh.get('Vary','');assert 'text/markdown' in mh.get('Link','') and '/llms.txt' in mh.get('Link','')
  mdpath=('/index' if path=='/' else '/en/index' if path=='/en' else path)+'.md';assert get(mdpath)[0]==200
+ return types
+with concurrent.futures.ThreadPoolExecutor(max_workers=4) as pool:
+ for types in pool.map(check_page,urls):all_types|=types
 print('PASS: 46 sitemap URLs; substantive raw HTML; one H1; title/description/canonical; JSON-LD; contact links; no public sessions; Markdown negotiation and alternates.')
 for path in ['/agent-missing-test-20261211','/en/agent-missing-test-20261211','/not-real.txt','/not-real.md']:
  s,body,h=get(path);assert s==404,(path,s);assert 'noindex' in h.get('X-Robots-Tag','')
-s,home,headers=get('/');etag=headers['ETag'];assert get('/',{'If-None-Match':etag})[0]==304
+s,home,headers=get('/');etag=headers['ETag'];assert get('/',{'If-None-Match':etag})[0]==304;assert get('/',{'If-None-Match':'W/'+etag.removeprefix('W/')})[0]==304
 assert get('/',{'Accept':'text/markdown;q=0,text/html;q=1'})[2]['Content-Type'].startswith('text/html')
 assert get('/',{'Accept':'text/markdown;q=0.5,text/html;q=1'})[2]['Content-Type'].startswith('text/html')
 assert get('/',{'Accept':'text/markdown;q=1,text/html;q=0.5'})[2]['Content-Type'].startswith('text/markdown')

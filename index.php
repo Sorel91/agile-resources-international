@@ -2,7 +2,7 @@
 declare(strict_types=1);
 require __DIR__.'/ari-public.php';
 header('X-Content-Type-Options: nosniff');
-header('X-ARI-Public-Version: 20261211-agent-2');
+header('X-ARI-Public-Version: 20261211-agent-3');
 $method=$_SERVER['REQUEST_METHOD']??'GET';
 if(!in_array($method,['GET','HEAD'],true)){http_response_code(405);header('Allow: GET, HEAD');exit;}
 $raw=parse_url($_SERVER['REQUEST_URI']??'/',PHP_URL_PATH)?:'/';
@@ -47,5 +47,6 @@ else{
     $body=str_replace('<div id="app"></div>','<div id="app">'.$html.'</div>',$template);
 }
 $etag='"'.hash('sha256',$body).'"';header('ETag: '.$etag);
-if(trim((string)($_SERVER['HTTP_IF_NONE_MATCH']??''))===$etag){http_response_code(304);exit;}
+$matches=array_map(static fn($tag)=>preg_replace('/^W\//','',trim($tag)),explode(',',(string)($_SERVER['HTTP_IF_NONE_MATCH']??'')));
+if(in_array($etag,$matches,true)||in_array('*',$matches,true)){http_response_code(304);exit;}
 if($method!=='HEAD')echo $body;
