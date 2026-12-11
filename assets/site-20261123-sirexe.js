@@ -164,7 +164,6 @@ const home = () => `
       <h2>${isEnglish ? 'They share their experience' : 'Ils partagent leur expérience'}</h2>
       <p class="testimonial-intro">${isEnglish ? 'Participants share what they took away from their ARI training.' : 'Des participantes reviennent sur ce que leur formation avec ARI leur a apporté.'}</p>
       <div class="testimonials-grid"></div>
-      <p class="testimonial-note" hidden></p>
       <a class="button testimonials-more" href="${localPath('/temoignages')}">${isEnglish ? 'Discover all testimonials' : 'Découvrir tous les témoignages'} <span aria-hidden="true">→</span></a>
     </section>
 
@@ -535,7 +534,6 @@ const testimonials = () => `
       <p>${isEnglish ? 'Understanding professional expectations, presenting skills and preparing the next steps in a career.' : 'Mieux comprendre les attentes professionnelles, valoriser ses compétences et préparer la suite de son parcours.'}</p></div>
       <p class="testimonials-status" role="status">${isEnglish ? 'Loading testimonials…' : 'Chargement des témoignages…'}</p>
       <div class="testimonials-grid"></div>
-      <p class="testimonial-note" hidden></p>
       <button class="candidate-retry testimonial-retry" type="button" hidden>${isEnglish ? 'Try again' : 'Réessayer'}</button>
     </section>
     <section class="section testimonial-next-step"><div><p class="eyebrow">${isEnglish ? 'Your next step' : 'Et votre prochain pas ?'}</p><h2>${isEnglish ? 'Build your professional future with ARI' : 'Avancez dans votre parcours avec ARI'}</h2></div><a class="button" href="${localPath('/catalogue')}">${isEnglish ? 'Explore our training programmes' : 'Découvrir nos formations'}</a></section>

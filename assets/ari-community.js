@@ -54,7 +54,6 @@
     const status=section.querySelector('.testimonials-status');
     const retry=section.querySelector('.testimonial-retry');
     const photoPattern=/^\/(?:assets\/testimonials\/[a-z0-9-]+\.webp|uploads\/testimonials\/[a-f0-9]{32}\.(?:jpg|png|webp))$/;
-    const note=section.querySelector('.testimonial-note');
     function paragraph(className,content){
       const p=document.createElement('p');p.className=className;p.textContent=content;return p;
     }
@@ -76,8 +75,8 @@
       if(row.is_fictional)item.append(paragraph('testimonial-fictional',t('Exemple fictif — illustration uniquement','Fictional example — for illustration only')));
       const full=en && row.quote_en ? row.quote_en : row.quote_fr;
       const summary=en ? (row.summary_en || (row.quote_en ? '' : row.summary_fr)) : row.summary_fr;
-      const quote=document.createElement('blockquote');quote.textContent=directory?full:(summary || full);item.append(quote);
-      if(directory && row.video_reformulated)item.append(paragraph('testimonial-source',t('Recueilli en vidéo · Texte reformulé','Recorded on video · Edited for reading')));
+      const quote=document.createElement('blockquote');const content=String((directory?full:(summary || full)) || '').trim().replace(/^[«“"]\s*|\s*[»”"]$/g,'');
+      quote.textContent=en?'“'+content+'”':'« '+content+' »';item.append(quote);
       if(!directory){
         const link=document.createElement('a');link.className='testimonial-read';
         link.href=(en?'/en':'')+'/temoignages#temoignage-'+row.id;
@@ -98,7 +97,6 @@
           requestAnimationFrame(()=>section.querySelector(location.hash)?.scrollIntoView({block:'center'}));
         }
         if(status){status.hidden=rows.length>0;status.textContent=t('Les prochains témoignages seront présentés ici.','Upcoming testimonials will appear here.');}
-        if(note){note.hidden=!displayed.some(row=>row.video_reformulated);note.textContent=t('Témoignages recueillis en vidéo et reformulés pour la lecture, dans le respect des propos exprimés.','Testimonials recorded on video and edited for reading, remaining faithful to the speakers’ words.');}
         if(!directory)section.hidden=!rows.length;
       }catch{
         if(directory){status.hidden=false;status.textContent=t('Les témoignages sont temporairement indisponibles. Veuillez réessayer.','Testimonials are temporarily unavailable. Please try again.');retry.hidden=false;}

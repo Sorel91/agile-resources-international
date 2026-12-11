@@ -7,7 +7,7 @@
 - Page dédiée : quatre retours de formation, grille de deux colonnes sur ordinateur, une colonne jusqu’à 650 px.
 - Portraits authentiques extraits de la vidéo fournie, sans génération de visage : Assita à 0 s, Amenan à 66,68 s, Anoh à 133,34 s, Mandji à 166,68 s. Recadrage carré 320 × 320, affichage à 88–112 px.
 - Noms confirmés avec la liste des participantes et limités à trois éléments. Les textes restent les reformulations fidèles déjà validées ; aucune réussite de recrutement n’est inventée.
-- Mention de reformulation pour la lecture ; Alpha Touré n’est pas présenté comme participant indépendant.
+- Témoignages entre guillemets, sans mention publique de la vidéo ou de la reformulation. Alpha Touré n’est pas présenté comme participant indépendant.
 - Back-office : nom, contexte FR/EN, résumé FR/EN, texte complet FR/EN, ordre, visibilité, mention fictive, mention de reformulation et ajout/remplacement/retrait du portrait.
 - Les images téléversées sont limitées à JPG/PNG/WebP, 2 Mo, dimensions contrôlées. Authentification et CSRF requis ; SVG et chemins externes refusés.
 
@@ -26,7 +26,7 @@ Pour publier, sauvegarder les fichiers existants puis copier les fichiers suivan
 - `admin/temoignages.php`, `admin/testimonial-photos.php` et `admin/community.css`
 - `uploads/testimonials/.htaccess`
 
-Le compte PHP doit pouvoir écrire dans `uploads/testimonials`. La migration et la fonction ne nécessitent pas de seconde application. Après publication : vérifier `/temoignages`, `/en/temoignages`, l’accueil, les quatre portraits, la navigation et l’éditeur connecté. L’index référence les nouveaux scripts/CSS avec `v=20261211-1`.
+Le compte PHP doit pouvoir écrire dans `uploads/testimonials`. La migration et la fonction ne nécessitent pas de seconde application. Après publication : vérifier `/temoignages`, `/en/temoignages`, l’accueil, les quatre portraits, la navigation et l’éditeur connecté. L’index référence les nouveaux scripts/CSS avec `v=20261211-2`.
 
 ## Vérifications réalisées
 
@@ -38,3 +38,7 @@ Le compte PHP doit pouvoir écrire dans `uploads/testimonials`. La migration et 
 - Éditeur testé à 390 px, y compris téléversement et retrait d’image.
 
 Le stockage de test PHP était un fichier local isolé, sans accès en écriture à la production. Le contrôle automatique a refusé l’activation d’une clé d’administration de test en production ; aucune clé de test n’a été ajoutée. La persistance des champs dans la base réelle est vérifiée par lecture SQL et via le point d’accès public ; le parcours d’édition complet en production reste à vérifier après déploiement Hostinger.
+
+## Ajustement éditorial demandé
+
+Les mentions de provenance vidéo ont été retirées de la présentation publique et des noms en base. Les retours complets ont été développés à partir de la transcription existante, sans ajout de résultat de recrutement, et les extraits de l’accueil restent plus courts. Le premier retour reste proportionné à son intervention de 19 secondes. Les guillemets sont ajoutés par l’affichage, en français comme en anglais.
