@@ -1,6 +1,7 @@
 <?php
 declare(strict_types=1);
 require __DIR__.'/bootstrap.php';
+header('X-ARI-Candidate-Filters-Version: 20261216-1');
 header('Cache-Control: no-store, private');header('X-Content-Type-Options: nosniff');header('X-Frame-Options: DENY');header('X-Robots-Tag: noindex, nofollow');
 header("Content-Security-Policy: default-src 'self'; form-action 'self'; frame-ancestors 'none'; base-uri 'none'");
 if(!ari_is_authenticated()){header('Location: /admin/',true,303);exit;}
@@ -8,7 +9,7 @@ require __DIR__.'/site-store.php';
 require __DIR__.'/candidate-notifications.php';
 $e='ari_escape';$error='';$rows=[];
 $filters=[];
-foreach(['last_name'=>80,'first_name'=>80,'date_from'=>10,'date_to'=>10] as $k=>$max)$filters[$k]=substr(trim(is_string($_GET[$k]??null)?$_GET[$k]:''),0,$max);
+foreach(['last_name'=>80,'first_name'=>80,'expertise'=>180,'date_from'=>10,'date_to'=>10] as $k=>$max)$filters[$k]=substr(trim(is_string($_GET[$k]??null)?$_GET[$k]:''),0,$max);
 $page=max(0,(int)($_GET['page']??0));
 try {
     $db=ari_site_db();
@@ -38,6 +39,7 @@ try {
 <section class="panel"><h2>Rechercher une candidature</h2><form method="get" class="community-filters">
 <p class="field"><label for="last_name">Nom</label><input id="last_name" name="last_name" maxlength="80" value="<?= $e($filters['last_name']) ?>"></p>
 <p class="field"><label for="first_name">Prénom</label><input id="first_name" name="first_name" maxlength="80" value="<?= $e($filters['first_name']) ?>"></p>
+<p class="field"><label for="expertise">Expertise</label><input id="expertise" name="expertise" maxlength="180" placeholder="Ex. : finance, mine, informatique" value="<?= $e($filters['expertise']) ?>"></p>
 <p class="field"><label for="date_from">Soumise à partir du (UTC)</label><input type="date" id="date_from" name="date_from" value="<?= $e($filters['date_from']) ?>"></p>
 <p class="field"><label for="date_to">Jusqu’au (inclus, UTC)</label><input type="date" id="date_to" name="date_to" value="<?= $e($filters['date_to']) ?>"></p>
 <button class="button">Filtrer</button><a href="/admin/candidatures.php">Réinitialiser</a></form></section>

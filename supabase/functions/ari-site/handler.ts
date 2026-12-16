@@ -119,10 +119,11 @@ export function createHandler(options: Options): (req: Request) => Promise<Respo
         }
         case 'candidate_list': {
           const last=text(input.last_name ?? '',80),first=text(input.first_name ?? '',80);
+          const expertise=text(input.expertise ?? '',180);
           const date=(v:unknown)=>{const s=text(v ?? '',10); if(s && (!/^\d{4}-\d{2}-\d{2}$/.test(s)||Number.isNaN(Date.parse(s))||new Date(s).toISOString().slice(0,10)!==s))throw new Failure(400,'Date invalide.');return s||null;};
           const from=date(input.date_from),to=date(input.date_to),offset=Number(input.offset ?? 0);
           if(!Number.isSafeInteger(offset)||offset<0||(from&&to&&from>to))throw new Failure(400,'Filtres invalides.');
-          data=await db('rpc/ari_candidate_search_v2','POST',{p_last:last,p_first:first,p_from:from,p_to:to,p_offset:offset});break;
+          data=await db('rpc/ari_candidate_search_v3','POST',{p_last:last,p_first:first,p_expertise:expertise,p_from:from,p_to:to,p_offset:offset});break;
         }
         case 'candidate_notification_claim': {
           const token=text(input.token,32);

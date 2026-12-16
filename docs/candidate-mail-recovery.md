@@ -33,3 +33,7 @@ Après reprise, vérifier le nombre de dossiers, tous les SHA-256, les filtres, 
 - Les accès anonymes aux téléchargements redirigent vers la connexion et ne renvoient aucune pièce jointe. Les droits de lecture directs sur les tables privées restent refusés aux rôles publics.
 - Aucune notification individuelle n’a été créée pour les imports. Les e-mails d’origine n’ont pas été déplacés ni supprimés.
 - Trois découpages nom/prénom restent signalés pour vérification dans le back-office, avec la saisie d’origine affichée.
+
+## Filtre expertise — 16 décembre 2026
+
+La rubrique Candidatures propose une recherche partielle par expertise, insensible à la casse, cumulable avec nom, prénom et dates. Le champ est conservé dans la pagination et effacé par Réinitialiser. La recherche est appliquée en base avant la limite de 50 dossiers. Appliquer `supabase/candidate-search-expertise.sql` puis déployer `ari-site` avant de publier `admin/candidatures.php`. La fonction v2 reste disponible pour la compatibilité ; la v3 reste réservée au rôle serveur.
