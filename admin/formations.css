@@ -23,3 +23,5 @@
 details.panel>summary{font-weight:700;font-size:1.125rem;cursor:pointer;padding:4px 0}
 details.panel[open]>summary{margin-bottom:20px}
 @media(max-width:650px){.training-stats{grid-template-columns:1fr}.topbar{flex-wrap:wrap}.topbar nav{flex-wrap:wrap;gap:12px}.training-filters{align-items:stretch}.training-table th,.training-table td{padding:12px}}
+
+.training-filters .field{min-width:0}.training-filters select{max-width:100%}

@@ -26,7 +26,7 @@
     <div class="registration-feedback" role="alert" hidden></div>
     <button class="registration-retry" type="button" hidden>${t("Réessayer", "Try again")}</button>
     <form method="post" action="/training-registration.php" enctype="multipart/form-data">
-      <input type="hidden" name="csrf"><input type="hidden" name="lang">
+      <input type="hidden" name="csrf"><input type="hidden" name="lang"><input type="hidden" name="event_slug">
       <div class="registration-trap" aria-hidden="true"><label>Website<input name="website" tabindex="-1" autocomplete="off"></label></div>
       <p class="registration-required">${t("Les champs marqués * sont obligatoires.", "Fields marked * are required.")}</p>
       <div class="registration-grid">
@@ -56,6 +56,16 @@
   const loading = dialog.querySelector(".registration-loading");
   const feedback = dialog.querySelector(".registration-feedback");
   const retry = dialog.querySelector(".registration-retry");
+  const legacyCopy={title:dialog.querySelector('#registration-title').textContent,date:dialog.querySelector('.registration-date').textContent,practical:dialog.querySelector('.registration-practical').innerHTML};
+  const applyEventCopy=()=>{
+    const uamsat=eventSlug==='uamsat-bamako-2026';
+    dialog.querySelector('.registration-heading .registration-eyebrow').textContent=uamsat?'UAMSAT × Agile Resources International':'Agile Resources International';
+    dialog.querySelector('#registration-title').textContent=uamsat?t('Inscription — Recherche d’emploi en 2027','Register — Job-search techniques for 2027'):legacyCopy.title;
+    dialog.querySelector('.registration-date').textContent=uamsat?t('Lundi 28 décembre 2026','Monday 28 December 2026'):legacyCopy.date;
+    if(uamsat)dialog.querySelector('.registration-practical').textContent=t('De 9 h à 12 h (heure de Bamako). Lieu : UAMSAT, Bamako, Mali. Participation gratuite, sur réservation.','9 am–12 noon (Bamako time). Venue: UAMSAT, Bamako, Mali. Free participation, with reservation.');
+    else dialog.querySelector('.registration-practical').innerHTML=legacyCopy.practical;
+  };
+  let eventSlug = "";
   let opener = null;
   let submitted = false;
   let busy = false;
@@ -65,13 +75,21 @@
   async function prepare() {
     submit.disabled = true; feedback.hidden = true; retry.hidden = true; loading.hidden = false;
     try {
-      const response = await fetch("/training-registration.php?lang=" + (en ? "en" : "fr"), {
+      const response = await fetch("/training-registration.php?lang=" + (en ? "en" : "fr") + "&event_slug=" + encodeURIComponent(eventSlug), {
         credentials: "same-origin", headers: { Accept: "application/json" }, cache: "no-store"
       });
       const data = await response.json();
       if (!response.ok || !data.csrf) throw new Error(data.message || t("Le formulaire est temporairement indisponible.", "Registration is temporarily unavailable."));
       form.elements.csrf.value = data.csrf;
       const event = data.event || {};
+      if(eventSlug==='uamsat-bamako-2026'){
+        let times=t('Horaires à confirmer','Time to be confirmed');
+        if(/^\d{2}:\d{2}$/.test(event.start_time||'')){
+          times=event.start_time;
+          if(Number.isInteger(event.duration_minutes)){const [h,m]=event.start_time.split(':').map(Number),end=(h*60+m+event.duration_minutes)%1440;times+='–'+String(Math.floor(end/60)).padStart(2,'0')+':'+String(end%60).padStart(2,'0');}
+        }
+        dialog.querySelector('.registration-practical').textContent=times+t(' (heure de Bamako). Lieu : ',' (Bamako time). Venue: ')+(event.location||'UAMSAT, Bamako, Mali');
+      }
       if (/^\d{4}-\d{2}-\d{2}$/.test(event.event_date || "")) {
         const date = new Date(event.event_date + "T12:00:00Z");
         dialog.querySelector(".registration-date").textContent = new Intl.DateTimeFormat(en ? "en-GB" : "fr-FR", { dateStyle: "full", timeZone: "Africa/Abidjan" }).format(date);
@@ -83,6 +101,10 @@
     } finally { loading.hidden = true; }
   }
   triggers.forEach(button => button.addEventListener("click", () => {
+    const nextSlug=button.dataset.eventSlug||"";
+    if(nextSlug!==eventSlug){submitted=false;loaded=false;form.hidden=false;dialog.querySelector('.registration-success').hidden=true;form.reset();}
+    eventSlug=nextSlug;form.elements.event_slug.value=eventSlug;form.elements.lang.value=en?'en':'fr';
+    applyEventCopy();
     opener = button;
     dialog.showModal(); document.body.classList.add("registration-open");
     if (!submitted) prepare();

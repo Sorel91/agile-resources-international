@@ -111,7 +111,7 @@ const uamsatRoute = '/formations/techniques-recherche-emploi-bamako';
 const uamsatTeaser = () => `<section class="uamsat-teaser" aria-labelledby="uamsat-teaser-title">
   <div class="uamsat-date" aria-hidden="true"><strong>28</strong><span>${isEnglish ? 'DEC' : 'DÉC.'} 2026</span></div>
   <div class="uamsat-teaser-copy"><p class="uamsat-kicker">${isEnglish ? 'Training · UAMSAT × ARI' : 'Formation · UAMSAT × ARI'}</p><h2 id="uamsat-teaser-title">${isEnglish ? 'Job-search techniques for 2027' : 'Techniques de recherche d’emploi en 2027'}</h2><p>${isEnglish ? 'Session: 28 December 2026 · 9 am–12 noon · Bamako · Free participation' : 'Session du 28 décembre 2026 · 9 h–12 h · Bamako · Participation gratuite'}</p></div>
-  <a class="button" href="${localPath(uamsatRoute)}">${isEnglish ? 'View the workshop' : 'Découvrir la formation'} <span aria-hidden="true">→</span></a>
+  <div class="uamsat-teaser-actions"><button class="button" type="button" data-registration-open data-event-slug="uamsat-bamako-2026">${isEnglish ? 'Register for free' : 'S’inscrire gratuitement'}</button><a href="${localPath(uamsatRoute)}">${isEnglish ? 'View the programme' : 'Voir le programme'} <span aria-hidden="true">→</span></a></div>
 </section>`;
 const uamsatWorkshop = () => `<main class="uamsat-page uamsat-poster-layout" data-design="poster">
   <header class="uamsat-brands" aria-label="UAMSAT et Agile Resources International">
@@ -122,7 +122,7 @@ const uamsatWorkshop = () => `<main class="uamsat-page uamsat-poster-layout" dat
   <section class="uamsat-campaign" aria-labelledby="uamsat-campaign-title">
     <h1 id="uamsat-campaign-title"><span>${isEnglish ? 'GRADUATED, BUT STILL<br> LOOKING FOR WORK?' : 'DIPLÔMÉ, MAIS TOUJOURS<br> SANS EMPLOI ?'}</span> <strong>${isEnglish ? 'CHANGE YOUR APPROACH.' : 'CHANGEZ DE MÉTHODE.'}</strong></h1>
     <p class="uamsat-opportunity">${isEnglish ? 'Prepare for your next opportunity' : 'Préparez votre prochaine opportunité'}</p>
-    <h2 class="uamsat-course-name">${isEnglish ? 'Job-search techniques for 2027' : 'Techniques de recherche d’emploi en 2027'}</h2>
+    <h2 class="uamsat-course-name">${isEnglish ? 'Job-search techniques for 2027' : 'Techniques de recherche d’emploi en 2027'}</h2><button class="uamsat-enroll" type="button" data-registration-open data-event-slug="uamsat-bamako-2026">${isEnglish ? 'Register for free' : 'S’inscrire gratuitement'}</button>
   </section>
   <section class="uamsat-poster-audience" aria-labelledby="uamsat-audience-title"><h2 id="uamsat-audience-title" class="uamsat-visually-hidden">${isEnglish ? 'Who is this workshop for?' : 'À qui s’adresse cette formation ?'}</h2><ul><li>${isEnglish ? 'Final-year<br>students' : 'Étudiants en<br>phase terminale'}</li><li>${isEnglish ? 'Graduates<br>seeking employment' : 'Diplômés<br>sans emploi'}</li><li>${isEnglish ? 'Anyone looking<br>for a job' : 'Toute personne en<br>recherche d’emploi'}</li></ul></section>
   <section class="uamsat-presenter" aria-labelledby="uamsat-presenter-title">
@@ -137,7 +137,7 @@ const uamsatWorkshop = () => `<main class="uamsat-page uamsat-poster-layout" dat
   <section class="uamsat-session" aria-label="${isEnglish ? 'Date, time and venue' : 'Date, horaires et lieu'}">
     <h2><time datetime="2026-12-28"><span>${isEnglish ? 'MONDAY' : 'LUNDI'}</span> <strong>${isEnglish ? '28 DECEMBER' : '28 DÉCEMBRE'}</strong> <span>2026</span></time></h2><div><p class="uamsat-session-time">${isEnglish ? '9 am – 12 noon' : '9h – 12h'}</p><p class="uamsat-session-place">${isEnglish ? 'At UAMSAT, Bamako' : 'À l’UAMSAT, Bamako'}</p></div>
   </section>
-  <section class="uamsat-reservation" id="renseignements" aria-labelledby="uamsat-reservation-title"><div><h2 id="uamsat-reservation-title">${isEnglish ? 'Free participation, with reservation' : 'Participation gratuite, sur réservation'}</h2><p>${isEnglish ? 'Through the UAMSAT secretariat or by telephone:' : 'Au secrétariat de l’UAMSAT ou par téléphone :'}</p></div><a href="tel:+22376075984" class="uamsat-phone">+223 76 07 59 84</a></section>
+  <section class="uamsat-reservation" id="renseignements" aria-labelledby="uamsat-reservation-title"><div><h2 id="uamsat-reservation-title">${isEnglish ? 'Free participation, with reservation' : 'Participation gratuite, sur réservation'}</h2><p>${isEnglish ? 'Through the UAMSAT secretariat or by telephone:' : 'Au secrétariat de l’UAMSAT ou par téléphone :'}</p><button class="uamsat-enroll" type="button" data-registration-open data-event-slug="uamsat-bamako-2026">${isEnglish ? 'Register online' : 'M’inscrire en ligne'}</button></div><a href="tel:+22376075984" class="uamsat-phone">+223 76 07 59 84</a></section>
   <footer class="uamsat-signature"><p>${isEnglish ? 'LEARN · INNOVATE · SUCCEED' : 'SAVOIR · INNOVER · RÉUSSIR'}</p><p>${isEnglish ? 'With' : 'Avec'} Agile Resources International · <a href="${localPath('/')}">agileresources-intl.com</a></p></footer>
 </main>`;
 

@@ -37,6 +37,9 @@ try {
             default: return ['ok'=>true];
         }
     };
+    $scoped = new AriTrainingStore($transport,'uamsat-bamako-2026');
+    $scoped->request(['action'=>'summary']);
+    check(end($calls)['event_slug']==='uamsat-bamako-2026','Session scope propagated to the signed server request');
     $store = new AriTrainingStore($transport);
     check(count(ari_training_rows($store,'name','confirmed')) === 501,'Paginated export fetches all rows');
     ari_training_set_status($store,31,'confirmed');

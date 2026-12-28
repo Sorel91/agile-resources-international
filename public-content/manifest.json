@@ -10,7 +10,7 @@
     "markdown_url": "https://agileresources-intl.com/formations/techniques-recherche-emploi-bamako.md",
     "image": "https://agileresources-intl.com/assets/formation-uamsat-bamako-20261228.jpg",
     "type": "WebPage",
-    "content_sha256": "84622ae9e7a64cd7ba0c9c4970d2dfdef60bd65d835f8f7950f9ccf8a177231b"
+    "content_sha256": "f7de69831bd523294a578a07689a54a585490833023315449b031dac333fe8d5"
   },
   {
     "path": "/sirexe-2026",
@@ -34,7 +34,7 @@
     "canonical": "https://agileresources-intl.com/",
     "markdown_url": "https://agileresources-intl.com/index.md",
     "type": "WebPage",
-    "content_sha256": "e021ce60456cb9fa550df62a04023b540c5d33337045ca1b159d5c449f2c0e19"
+    "content_sha256": "585fb946d840d0a7500e51b0e04dc72bedf9e35d790db386b0ef4878e5d74099"
   },
   {
     "path": "/industries",
@@ -82,7 +82,7 @@
     "canonical": "https://agileresources-intl.com/catalogue",
     "markdown_url": "https://agileresources-intl.com/catalogue.md",
     "type": "CollectionPage",
-    "content_sha256": "c2384756cd40c0319f1e03594c9c79c72a92a3f22db4bb52371619f012c253b4"
+    "content_sha256": "5fe472c702f8e5d7a79d23063cf781ca6ab86db69c1e07a89d270a23cd304fd2"
   },
   {
     "path": "/reseau-experts",
@@ -306,7 +306,7 @@
     "markdown_url": "https://agileresources-intl.com/en/formations/techniques-recherche-emploi-bamako.md",
     "image": "https://agileresources-intl.com/assets/formation-uamsat-bamako-20261228.jpg",
     "type": "WebPage",
-    "content_sha256": "368cc14c9c4ba07af629f0258cbdd1725cdd6bc651b542ef2760f318b5d10f2a"
+    "content_sha256": "33baf67ba70f2dab45bf9ce16322467b2e32cfe2b2b0e9b67767de602c934b7e"
   },
   {
     "path": "/en/sirexe-2026",
@@ -330,7 +330,7 @@
     "canonical": "https://agileresources-intl.com/en",
     "markdown_url": "https://agileresources-intl.com/en/index.md",
     "type": "WebPage",
-    "content_sha256": "e4eb52367174034072564f4d5e8aa051cd6d08a74676e38499a0ceefe13c4a9b"
+    "content_sha256": "98f473085dcc0bbacac36d41374c49ca56b892978ee2bd17ef3ac51e3dc75681"
   },
   {
     "path": "/en/industries",
@@ -378,7 +378,7 @@
     "canonical": "https://agileresources-intl.com/en/catalogue",
     "markdown_url": "https://agileresources-intl.com/en/catalogue.md",
     "type": "CollectionPage",
-    "content_sha256": "1b0f452e3fe5566d306d8fdcd1514ec09fe3ce3d511d007f6b75beb95b4b4f77"
+    "content_sha256": "67c4463fc9c171b23f25f71e78ba26d491f3e903406c0b4fc7a55a3bc4ac11e6"
   },
   {
     "path": "/en/reseau-experts",

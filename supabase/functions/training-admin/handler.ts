@@ -68,8 +68,8 @@ export function createHandler(options: Options): (req: Request) => Promise<Respo
     });
     if (!response.ok && response.status !== 404) throw new Failure(502, "La suppression du CV a échoué.");
   }
-  async function one(registrationId: unknown): Promise<Record<string,unknown>> {
-    const rows = await db("ari_training_registrations?event_id=eq.1&id=eq." + id(registrationId) + "&select=*");
+  async function one(registrationId: unknown, eventId = 1): Promise<Record<string,unknown>> {
+    const rows = await db("ari_training_registrations?event_id=eq." + eventId + "&id=eq." + id(registrationId) + "&select=*");
     if (!rows.length) throw new Failure(404, "Inscription introuvable.");
     return rows[0];
   }
@@ -101,11 +101,16 @@ export function createHandler(options: Options): (req: Request) => Promise<Respo
       let input: Record<string,unknown>;
       try { input = JSON.parse(raw); } catch { throw new Failure(400, "Requête invalide."); }
       if (!input || typeof input !== "object" || Array.isArray(input)) throw new Failure(400, "Requête invalide.");
+      const slug = text(input.event_slug ?? "",80);
+      if(slug && !/^[a-z0-9]+(?:-[a-z0-9]+)*$/.test(slug))throw new Failure(400,"Formation invalide.");
+      let eventId=1;
+      if(slug){const events=await db("ari_training_events?slug=eq."+encodeURIComponent(slug)+"&select=id");if(events.length!==1)throw new Failure(404,"Formation introuvable.");eventId=id(events[0].id);}
       let data: unknown;
       switch (input.action) {
         case "health": data = { ok: true }; break;
+        case "events": data=await db("ari_training_events?select=id,slug,title,event_date&order=event_date.desc");break;
         case "info": {
-          const event = (await db("ari_training_events?id=eq.1&select=title,event_date,start_time,duration_minutes,location,format_mode"))[0];
+          const event = (await db("ari_training_events?id=eq."+eventId+"&select=title,event_date,start_time,duration_minutes,location,format_mode,registration_limit"))[0];
           if (!event) throw new Failure(503, "Formation indisponible.");
           data = event; break;
         }
@@ -116,11 +121,11 @@ export function createHandler(options: Options): (req: Request) => Promise<Respo
           break;
         }
         case "summary": {
-          const event = (await db("ari_training_events?id=eq.1&select=*"))[0];
+          const event = (await db("ari_training_events?id=eq."+eventId+"&select=*"))[0];
           if (!event) throw new Failure(503, "Formation indisponible.");
           const counts: Record<string,number> = {};
           await Promise.all(statusValues.map(async status => {
-            const r = await api("/rest/v1/ari_training_registrations?event_id=eq.1&status=eq." + status + "&select=id", "HEAD", undefined, { Prefer: "count=exact" });
+            const r = await api("/rest/v1/ari_training_registrations?event_id=eq."+eventId+"&status=eq." + status + "&select=id", "HEAD", undefined, { Prefer: "count=exact" });
             const total = Number(r.headers.get("content-range")?.split("/").at(-1));
             if (!Number.isFinite(total)) throw new Failure(502, "Compteur indisponible.");
             counts[status] = total;
@@ -133,7 +138,7 @@ export function createHandler(options: Options): (req: Request) => Promise<Respo
           if (status !== "" && !statusValues.includes(status)) throw new Failure(400, "Statut invalide.");
           const offset = Number(input.offset ?? 0);
           if (!Number.isSafeInteger(offset) || offset < 0) throw new Failure(400, "Page invalide.");
-          const rows = await db("rpc/ari_training_search", "POST", { p_query: q, p_status: status, p_offset: offset });
+          const rows = eventId===1 ? await db("rpc/ari_training_search", "POST", { p_query: q, p_status: status, p_offset: offset }) : await db("rpc/ari_training_search_event", "POST", {p_event_id:eventId,p_query:q,p_status:status,p_offset:offset});
           data = rows.map((r: Record<string,unknown>) => ({ ...r, topics_json: JSON.stringify(r.topics_json) })); break;
         }
         case "event": {
@@ -147,7 +152,7 @@ export function createHandler(options: Options): (req: Request) => Promise<Respo
             || (time !== "" && !/^([01][0-9]|2[0-3]):[0-5][0-9]$/.test(time))
             || (duration !== null && (!Number.isInteger(duration) || duration < 15 || duration > 1440))
             || !["pending","single","workshops"].includes(mode)) throw new Failure(400, "Informations pratiques invalides.");
-          await api("/rest/v1/ari_training_events?id=eq.1", "PATCH", {
+          await api("/rest/v1/ari_training_events?id=eq."+eventId, "PATCH", {
             event_date: date, start_time: time, duration_minutes: duration, location, format_mode: mode
           });
           data = { ok: true }; break;
@@ -155,13 +160,13 @@ export function createHandler(options: Options): (req: Request) => Promise<Respo
         case "status": {
           const status = text(input.status, 16);
           if (!statusValues.includes(status)) throw new Failure(400, "Statut invalide.");
-          const row = await one(input.id);
-          await api("/rest/v1/ari_training_registrations?id=eq." + row.id + "&event_id=eq.1", "PATCH", { status });
+          const row = await one(input.id,eventId);
+          await api("/rest/v1/ari_training_registrations?id=eq." + row.id + "&event_id=eq."+eventId, "PATCH", { status });
           data = { ok: true, notify: row.status !== status && (status === "waitlist" || (row.status === "waitlist" && status === "confirmed")),
             status, email: row.email, full_name: row.full_name }; break;
         }
         case "cv": {
-          const row = await one(input.id);
+          const row = await one(input.id,eventId);
           if (!row.cv_file) throw new Failure(404, "CV non fourni.");
           const response = await api(filePath(String(row.cv_file)));
           const bytes = new Uint8Array(await response.arrayBuffer());
@@ -169,9 +174,9 @@ export function createHandler(options: Options): (req: Request) => Promise<Respo
           data = { base64: encoded(bytes) }; break;
         }
         case "delete": {
-          const row = await one(input.id);
+          const row = await one(input.id,eventId);
           if (row.cv_file) await removeCV(String(row.cv_file));
-          await api("/rest/v1/ari_training_registrations?id=eq." + row.id + "&event_id=eq.1", "DELETE");
+          await api("/rest/v1/ari_training_registrations?id=eq." + row.id + "&event_id=eq."+eventId, "DELETE");
           data = { ok: true }; break;
         }
         case "register": {
@@ -203,7 +208,7 @@ export function createHandler(options: Options): (req: Request) => Promise<Respo
           }
           try {
             const rows = await db("ari_training_registrations", "POST", {
-              event_id: 1, full_name: name, first_name: firstName, last_name: lastName, city, residence_country: country, education_domain: education, email, phone, situation, topics_json: [...new Set(input.topics)],
+              event_id: eventId, full_name: name, first_name: firstName, last_name: lastName, city, residence_country: country, education_domain: education, email, phone, situation, topics_json: [...new Set(input.topics)],
               status: "pending", cv_file: cv, consent_version: consent
             }, { Prefer: "return=representation" });
             data = { id: rows[0].id, status: rows[0].status };

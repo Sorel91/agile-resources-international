@@ -12,6 +12,7 @@ const registrations: any[] = [];
 const blobs = new Map<string, Uint8Array>();
 const nonces = new Set<string>();
 const event = {id:1,title:"Ateliers",event_date:"2026-11-21",start_time:"",duration_minutes:null,location:"",format_mode:"pending"};
+const event2={...event,id:2,slug:'uamsat-bamako-2026',title:'UAMSAT',event_date:'2026-12-28',registration_limit:null};
 let nextId = 1;
 let enabled = true;
 const mock: typeof fetch = async (input: any, options: any) => {
@@ -29,24 +30,26 @@ const mock: typeof fetch = async (input: any, options: any) => {
   }
   if(path.endsWith("/ari_training_events")) {
     if(method==="PATCH") {Object.assign(event,body); return new Response(null,{status:204});}
+    if(query.has('slug'))return json(query.get('slug')==='eq.uamsat-bamako-2026'?[event2]:[]);
+    if(query.get('id')==='eq.2')return json([event2]);
     return json([event]);
   }
   if(path.endsWith("/rpc/ari_training_rate_limit")) return json(true);
-  if(path.endsWith("/rpc/ari_training_search")) {
+  if(path.endsWith("/rpc/ari_training_search")||path.endsWith("/rpc/ari_training_search_event")) {
     const q=body.p_query.toLowerCase();
-    return json(registrations.filter(r=>(!body.p_status || r.status===body.p_status) && [r.full_name,r.email,r.phone,r.city,r.residence_country,r.education_domain].join(" ").toLowerCase().includes(q)).slice(body.p_offset,body.p_offset+500));
+    return json(registrations.filter(r=>r.event_id===(body.p_event_id||1) && (!body.p_status || r.status===body.p_status) && [r.full_name,r.email,r.phone,r.city,r.residence_country,r.education_domain].join(" ").toLowerCase().includes(q)).slice(body.p_offset,body.p_offset+500));
   }
   if(path.endsWith("/ari_training_registrations")) {
     if(method==="HEAD") {
       const s=query.get("status")?.slice(3);
-      return new Response(null,{headers:{"Content-Range":"*/"+registrations.filter(r=>r.status===s).length}});
+      return new Response(null,{headers:{"Content-Range":"*/"+registrations.filter(r=>r.event_id===Number(query.get("event_id")?.slice(3)||1)&&r.status===s).length}});
     }
     const wanted=Number(query.get("id")?.slice(3));
-    const row=registrations.find(r=>r.id===wanted);
+    const row=registrations.find(r=>r.id===wanted&&r.event_id===Number(query.get("event_id")?.slice(3)||1));
     if(method==="GET") return json(row?[row]:[]);
     if(method==="POST") {
-      if(registrations.some(r=>r.email===body.email)) return json({},409);
-      const result={...body,status:nextId > 35 ? 'waitlist' : 'pending',id:nextId++,created_at:"2026-11-20T10:00:00Z",consent_at:"2026-11-20T10:00:00Z"};
+      if(registrations.some(r=>r.email===body.email&&r.event_id===body.event_id)) return json({},409);
+      const result={...body,status:body.event_id===2?'pending':nextId > 35 ? 'waitlist' : 'pending',id:nextId++,created_at:"2026-11-20T10:00:00Z",consent_at:"2026-11-20T10:00:00Z"};
       registrations.push(result); return json([result],201);
     }
     if(method==="PATCH") {if(row) Object.assign(row,body); return new Response(null,{status:204});}
@@ -125,3 +128,21 @@ assert.equal((await call({action:"list",q:"waiting@example.invalid",status:"wait
 const promoted=await call({action:"status",id:queued.id,status:"confirmed"});
 assert.equal(promoted.notify,true);
 console.log("Supabase handler checks passed: signatures, replay, expiry, revocation, CRUD, >30 confirmations, CSV source search, CV isolation/cleanup, session parameters.");
+
+const uamsat={event_slug:'uamsat-bamako-2026'};
+assert.equal((await call({action:'info',...uamsat})).event_date,'2026-12-28');
+const oldTotal=registrations.filter(r=>r.event_id===1).length;
+const newRegistration=await call({...base,...uamsat,email:'participant0@example.invalid',cv_base64:pdf.toString('base64')});
+assert.equal(newRegistration.status,'pending');
+assert.equal((await call({action:'list',...uamsat})).length,1);
+assert.equal((await call({action:'list'})).length,oldTotal);
+await call({...base,...uamsat,email:'participant0@example.invalid'},409);
+await call({action:'cv',id:newRegistration.id},404);
+await call({action:'cv',id:1,...uamsat},404);
+await call({action:'status',id:1,status:'cancelled',...uamsat},404);
+assert.equal(Buffer.from((await call({action:'cv',id:newRegistration.id,...uamsat})).base64,'base64').toString(),pdf.toString());
+assert.equal((await call({action:'summary',...uamsat})).counts.pending,1);
+await call({action:'delete',id:newRegistration.id,...uamsat});assert.equal(blobs.size,0);
+await call({action:'info',event_slug:'unknown-event'},404);
+await call({action:'info',event_slug:'../../private'},400);
+console.log('PASS: independent training sessions, same-email cross-session registration, event-filtered lists/counts/CVs and protected historical records.');

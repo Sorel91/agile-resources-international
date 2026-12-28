@@ -6,8 +6,10 @@ const ARI_TRAINING_ENDPOINT = 'https://urorvrgyxjbtivirtbpm.supabase.co/function
 
 final class AriTrainingStore {
     private ?Closure $transport;
-    public function __construct(?Closure $transport = null) { $this->transport = $transport; }
+    private string $eventSlug;
+    public function __construct(?Closure $transport = null, string $eventSlug = '') { $this->transport = $transport; $this->eventSlug = $eventSlug; }
     public function request(array $payload): array {
+        if($this->eventSlug!=='')$payload['event_slug']=$this->eventSlug;
         $body = json_encode($payload, JSON_THROW_ON_ERROR | JSON_UNESCAPED_UNICODE | JSON_UNESCAPED_SLASHES);
         $headers = ari_training_signed_headers($body);
         if ($this->transport !== null) {
@@ -46,7 +48,7 @@ final class AriTrainingStore {
     }
 }
 
-function ari_training_db(): AriTrainingStore { return new AriTrainingStore(); }
+function ari_training_db(string $eventSlug = ''): AriTrainingStore { return new AriTrainingStore(null,$eventSlug); }
 
 function ari_training_topics(): array {
     return [
