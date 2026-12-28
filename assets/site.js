@@ -50,7 +50,14 @@ const header = (path) => `
     </div>
     <button class="menu-button" type="button" aria-label="${isEnglish ? "Open menu" : "Ouvrir le menu"}" aria-expanded="false" aria-controls="main-navigation">☰</button>
     <nav class="main-nav" id="main-navigation" aria-label="${isEnglish ? "Main navigation" : "Navigation principale"}">
-      ${navItems.map(([href, label]) => href === "/a-propos" ? `
+      ${navItems.map(([href, label]) => href === "/catalogue" ? `
+        <details class="about-navigation training-navigation${path === href || path.startsWith('/catalogue/') || path === '/formations/techniques-recherche-emploi-bamako' ? ' active' : ''}">
+          <summary>${label}<span aria-hidden="true">⌄</span></summary>
+          <div class="about-submenu">
+            <a href="${localPath('/catalogue')}"${path === '/catalogue' ? ' aria-current="page"' : ''}>${isEnglish ? 'Training catalogue' : 'Catalogue de formations'}</a>
+            <a href="${localPath('/formations/techniques-recherche-emploi-bamako')}"${path === '/formations/techniques-recherche-emploi-bamako' ? ' aria-current="page"' : ''}>${isEnglish ? 'Job-search workshop · Bamako' : 'Atelier recherche d’emploi · Bamako'}</a>
+          </div>
+        </details>` : href === "/a-propos" ? `
         <details class="about-navigation${[href, '/mot-du-president', '/mot-du-directeur-general', '/sirexe-2026'].includes(path) ? ' active' : ''}">
           <summary>${label}<span aria-hidden="true">⌄</span></summary>
           <div class="about-submenu">
@@ -100,6 +107,31 @@ const cta = ({title = isEnglish ? "Ready to secure the right talent?" : "Prêt �
     <a class="button" href="${localPath("/contact")}">${button}</a>
   </section>`;
 
+const uamsatRoute = '/formations/techniques-recherche-emploi-bamako';
+const uamsatTeaser = () => `<section class="uamsat-teaser" aria-labelledby="uamsat-teaser-title">
+  <div class="uamsat-date" aria-hidden="true"><strong>28</strong><span>${isEnglish ? 'DEC' : 'DÉC.'} 2026</span></div>
+  <div class="uamsat-teaser-copy"><p class="uamsat-kicker">${isEnglish ? 'Training · UAMSAT × ARI' : 'Formation · UAMSAT × ARI'}</p><h2 id="uamsat-teaser-title">${isEnglish ? 'Job-search techniques for 2027' : 'Techniques de recherche d’emploi en 2027'}</h2><p>${isEnglish ? 'Session: 28 December 2026 · 9 am–12 noon · Bamako · Free participation' : 'Session du 28 décembre 2026 · 9 h–12 h · Bamako · Participation gratuite'}</p></div>
+  <a class="button" href="${localPath(uamsatRoute)}">${isEnglish ? 'View the workshop' : 'Découvrir la formation'} <span aria-hidden="true">→</span></a>
+</section>`;
+const uamsatWorkshop = () => `<main class="uamsat-page">
+  <div class="uamsat-breadcrumb"><a href="${localPath('/catalogue')}">${isEnglish ? 'Training' : 'Formations'}</a><span aria-hidden="true">/</span><span>${isEnglish ? 'UAMSAT workshop · Bamako' : 'Atelier UAMSAT · Bamako'}</span></div>
+  <section class="uamsat-hero">
+    <div class="uamsat-hero-copy"><p class="uamsat-kicker">UAMSAT × Agile Resources International</p><h1>${isEnglish ? 'Job-search techniques for 2027' : 'Techniques de recherche d’emploi en 2027'}</h1><p class="uamsat-lead">${isEnglish ? 'Graduated, but still looking for a job? Change your approach and prepare for your next opportunity.' : 'Diplômé, mais toujours sans emploi ? Changez de méthode et préparez votre prochaine opportunité.'}</p>
+      <dl class="uamsat-facts"><div><dt>${isEnglish ? 'Session' : 'Session'}</dt><dd><time datetime="2026-12-28">${isEnglish ? 'Monday 28 December 2026' : 'Lundi 28 décembre 2026'}</time></dd></div><div><dt>${isEnglish ? 'Time' : 'Horaires'}</dt><dd>${isEnglish ? '9 am–12 noon · Bamako time' : '9 h–12 h · Heure de Bamako'}</dd></div><div><dt>${isEnglish ? 'Venue' : 'Lieu'}</dt><dd>UAMSAT, Bamako</dd></div><div><dt>${isEnglish ? 'Participation' : 'Participation'}</dt><dd>${isEnglish ? 'Free, with reservation' : 'Gratuite, sur réservation'}</dd></div></dl>
+      <div class="uamsat-actions"><a class="button" href="#programme">${isEnglish ? 'Explore the programme' : 'Découvrir le programme'}</a><a href="#renseignements">${isEnglish ? 'Practical information' : 'Informations pratiques'}</a></div>
+    </div>
+    <figure class="uamsat-poster"><a href="/assets/formation-uamsat-bamako-20261228.jpg" target="_blank" rel="noopener"><img src="/assets/formation-uamsat-bamako-20261228.jpg" alt="${isEnglish ? 'UAMSAT and ARI workshop poster: job-search techniques for 2027, Alpha Touré, 28 December 2026, Bamako. Original poster in French.' : 'Affiche UAMSAT et ARI : techniques de recherche d’emploi en 2027, avec Alpha Touré, le 28 décembre 2026 à Bamako.'}" width="1131" height="1600" decoding="async" fetchpriority="high"></a><figcaption><a href="/assets/formation-uamsat-bamako-20261228.jpg" target="_blank" rel="noopener">${isEnglish ? 'View the original poster in full size' : 'Voir l’affiche originale en grand format'}</a></figcaption></figure>
+  </section>
+  <section class="uamsat-audience"><h2>${isEnglish ? 'Who is this workshop for?' : 'À qui s’adresse cette formation ?'}</h2><ul><li>${isEnglish ? 'Final-year students' : 'Étudiants en phase terminale'}</li><li>${isEnglish ? 'Graduates seeking employment' : 'Diplômés sans emploi'}</li><li>${isEnglish ? 'Anyone looking for a job' : 'Toute personne en recherche d’emploi'}</li></ul></section>
+  <section class="uamsat-programme" id="programme"><p class="uamsat-kicker">${isEnglish ? 'The programme' : 'Au programme'}</p><h2>${isEnglish ? 'Three ways to prepare for your next opportunity' : 'Trois leviers pour préparer votre prochaine opportunité'}</h2><div class="uamsat-programme-grid">
+    <article><span aria-hidden="true">01</span><h3>${isEnglish ? 'Develop your professional network' : 'Développer son réseau professionnel'}</h3><p>${isEnglish ? 'Your network is an asset: build it, nurture it and give it time to grow.' : 'Votre réseau est un capital : il se construit, s’entretient et rapporte avec le temps.'}</p></article>
+    <article><span aria-hidden="true">02</span><h3>${isEnglish ? 'Strengthen your CV, LinkedIn profile and pitch' : 'Valoriser son CV, son profil LinkedIn et son pitch'}</h3><p>${isEnglish ? 'Why you, rather than another candidate? Learn to communicate what you bring.' : 'Pourquoi vous, plutôt qu’un autre candidat ? Apprenez à mettre en valeur ce que vous apportez.'}</p></article>
+    <article><span aria-hidden="true">03</span><h3>${isEnglish ? 'Prepare for a successful interview' : 'Préparer et réussir son entretien'}</h3><p>${isEnglish ? 'An interview is a conversation, rather than an interrogation. Prepare to take part in that exchange.' : 'Un entretien n’est pas un interrogatoire : c’est une discussion. Préparez-vous à prendre part à cet échange.'}</p></article>
+  </div></section>
+  <section class="uamsat-trainer"><div><p class="uamsat-kicker">${isEnglish ? 'Led by' : 'Animé par'}</p><h2>Alpha Touré</h2><p>${isEnglish ? 'President of Agile Resources International (ARI) and international human capital expert.' : 'Président d’Agile Resources International (ARI) et expert international en capital humain.'}</p><strong>${isEnglish ? 'Over 25 years of experience' : 'Plus de 25 ans d’expérience'}</strong></div><div><p class="uamsat-kicker">${isEnglish ? 'In partnership with' : 'En partenariat avec'}</p><h3>UAMSAT</h3><p>Université Africaine de Management, des Sciences Appliquées et de Télécoms</p><p>Bamako, Mali</p></div></section>
+  <section class="uamsat-contact" id="renseignements"><div><p class="uamsat-kicker">${isEnglish ? 'Practical information' : 'Informations pratiques'}</p><h2>${isEnglish ? 'Contact UAMSAT' : 'Renseignements auprès de l’UAMSAT'}</h2><p>${isEnglish ? 'The session on 28 December 2026 was advertised as free, with reservations through the UAMSAT secretariat or by telephone.' : 'La session du 28 décembre 2026 est annoncée gratuite, sur réservation au secrétariat de l’UAMSAT ou par téléphone.'}</p></div><a class="button" href="tel:+22376075984">+223 76 07 59 84</a></section>
+</main>`;
+
 const home = () => `
   <main>
     <section class="home-hero two-columns">
@@ -112,6 +144,8 @@ const home = () => `
       </div>
       <img src="${A}mine.webp" alt="Site minier vu du ciel" fetchpriority="high" decoding="async">
     </section>
+
+    ${uamsatTeaser()}
 
     <section class="section solutions" id="solutions">
       <p class="eyebrow">Notre Expertise</p>
@@ -395,7 +429,7 @@ const candidates = () => `
   </main>
   `;
 
-const catalogue = () => window.ARITraining.catalogue(isEnglish, localPath);
+const catalogue = () => window.ARITraining.catalogue(isEnglish, localPath).replace('</main>', `${uamsatTeaser()}</main>`);
 
 const services = () => {
   const services = [
@@ -561,7 +595,7 @@ const legalPage = route => {
   return `<main><section class="section legal-content"><p class="eyebrow">Agile Resources International</p><h1>${title}</h1><span class="title-rule"></span>${sections.map(([heading,copy])=>`<section><h2>${heading}</h2><p>${copy}</p></section>`).join('')}<p><a href="mailto:contact@agileresources-intl.com">contact@agileresources-intl.com</a></p>${route==='/mentions-legales'?'<p><a href="https://www.hostinger.com/legal" rel="external">Hostinger — '+(isEnglish?'legal information':'informations légales')+'</a></p>':''}</section></main>`;
 };
 
-const pages = {"/sirexe-2026":() => window.ARISirexe.page(isEnglish, localPath),"/":home,"/industries":industries,"/entreprises":enterprises,"/candidats":candidates,"/catalogue":catalogue,"/reseau-experts":expertNetwork,"/temoignages":testimonials,"/services":services,"/a-propos":about,"/mot-du-president":president,"/mot-du-directeur-general":managingDirector,"/contact":contact,"/mentions-legales":()=>legalPage("/mentions-legales"),"/conditions-utilisation":()=>legalPage("/conditions-utilisation"),"/confidentialite":()=>legalPage("/confidentialite")};
+const pages = {[uamsatRoute]:uamsatWorkshop,"/sirexe-2026":() => window.ARISirexe.page(isEnglish, localPath),"/":home,"/industries":industries,"/entreprises":enterprises,"/candidats":candidates,"/catalogue":catalogue,"/reseau-experts":expertNetwork,"/temoignages":testimonials,"/services":services,"/a-propos":about,"/mot-du-president":president,"/mot-du-directeur-general":managingDirector,"/contact":contact,"/mentions-legales":()=>legalPage("/mentions-legales"),"/conditions-utilisation":()=>legalPage("/conditions-utilisation"),"/confidentialite":()=>legalPage("/confidentialite")};
 const path = cleanPath();
 const trainingSlug = path.startsWith('/catalogue/') ? path.slice('/catalogue/'.length) : null;
 const trainingCourse = (window.ARI_TRAINING_COURSES || []).find(course => course.id === trainingSlug);
@@ -610,7 +644,7 @@ if (isEnglish) {
 
 if (!document.documentElement.hasAttribute('data-ari-rendered')) {
 const notFoundTitle = isEnglish ? "Page not found" : "Page introuvable";
-document.title = `${path === "/" ? "Agile Resources International" : trainingCourse ? trainingCourse[isEnglish ? 'en' : 'fr'].title : path === "/services" ? (isEnglish ? 'Our Services' : 'Nos services') : path === "/mot-du-president" ? (isEnglish ? "A word from the President" : "Le mot du président") : path === "/mot-du-directeur-general" ? (isEnglish ? "A word from the Managing Director" : "Le mot du directeur général") : navItems.find(([p])=>p===path)?.[1] || notFoundTitle} — ARI`;
+document.title = `${path === "/" ? "Agile Resources International" : trainingCourse ? trainingCourse[isEnglish ? 'en' : 'fr'].title : path === "/services" ? (isEnglish ? 'Our Services' : 'Nos services') : path === "/mot-du-president" ? (isEnglish ? "A word from the President" : "Le mot du président") : path === "/mot-du-directeur-general" ? (isEnglish ? "A word from the Managing Director" : "Le mot du directeur général") : path === uamsatRoute ? (isEnglish ? 'Job-search techniques for 2027 · Bamako' : 'Techniques de recherche d’emploi en 2027 · Bamako') : navItems.find(([p])=>p===path)?.[1] || notFoundTitle} — ARI`;
 document.querySelector('meta[name="description"]')?.setAttribute("content", isEnglish
   ? "Agile Resources International — strategic international talent acquisition."
   : "Agile Resources International — acquisition stratégique de talents internationaux."

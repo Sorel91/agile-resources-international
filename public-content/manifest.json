@@ -1,5 +1,18 @@
 [
   {
+    "path": "/formations/techniques-recherche-emploi-bamako",
+    "route": "/formations/techniques-recherche-emploi-bamako",
+    "language": "fr",
+    "h1": "Techniques de recherche d’emploi en 2027",
+    "title": "Techniques de recherche d’emploi en 2027 | ARI",
+    "description": "Atelier UAMSAT × ARI à Bamako : réseau professionnel, CV, LinkedIn et entretien avec Alpha Touré. Session gratuite du 28 décembre 2026, de 9 h à 12 h.",
+    "canonical": "https://agileresources-intl.com/formations/techniques-recherche-emploi-bamako",
+    "markdown_url": "https://agileresources-intl.com/formations/techniques-recherche-emploi-bamako.md",
+    "image": "https://agileresources-intl.com/assets/formation-uamsat-bamako-20261228.jpg",
+    "type": "WebPage",
+    "content_sha256": "77ff7c8bdd05c5b6a3923c006367ed3464078ff86fab0383b48501ada826c46c"
+  },
+  {
     "path": "/sirexe-2026",
     "route": "/sirexe-2026",
     "language": "fr",
@@ -9,7 +22,7 @@
     "canonical": "https://agileresources-intl.com/sirexe-2026",
     "markdown_url": "https://agileresources-intl.com/sirexe-2026.md",
     "type": "WebPage",
-    "content_sha256": "230ee81dca829fb91ca9e2a2cce882cc32ec35b2e1dec4f016254f24b63c2ff5"
+    "content_sha256": "4a6d11606cce4e4e8105cc29394e8337ae8cfdbd2d44cfbb579a6bce9a605658"
   },
   {
     "path": "/",
@@ -21,7 +34,7 @@
     "canonical": "https://agileresources-intl.com/",
     "markdown_url": "https://agileresources-intl.com/index.md",
     "type": "WebPage",
-    "content_sha256": "c461ded63988991fac87b74f5c9131a5ccc8ec76dc871688275e2672e520a4ae"
+    "content_sha256": "e021ce60456cb9fa550df62a04023b540c5d33337045ca1b159d5c449f2c0e19"
   },
   {
     "path": "/industries",
@@ -33,7 +46,7 @@
     "canonical": "https://agileresources-intl.com/industries",
     "markdown_url": "https://agileresources-intl.com/industries.md",
     "type": "WebPage",
-    "content_sha256": "4546b94b84929c204ccc1d8100a3d95c82065b97360a9e02a67b32bc68e47e98"
+    "content_sha256": "6e9f62828354fec3cf7cf203d1fa90d1bf62f6dc06e2e75c527cbb1e3562ed9c"
   },
   {
     "path": "/entreprises",
@@ -45,7 +58,7 @@
     "canonical": "https://agileresources-intl.com/entreprises",
     "markdown_url": "https://agileresources-intl.com/entreprises.md",
     "type": "WebPage",
-    "content_sha256": "1452e093c5036390874945de3fe60a8e9c7ad2f8ec4202c3fc5aded56c589ae6"
+    "content_sha256": "453142ec2eaa07117ba90724b20fd16c0cb5db21f2174f8d5d5ce184838a215c"
   },
   {
     "path": "/candidats",
@@ -57,7 +70,7 @@
     "canonical": "https://agileresources-intl.com/candidats",
     "markdown_url": "https://agileresources-intl.com/candidats.md",
     "type": "WebPage",
-    "content_sha256": "21550beb7d96cb2b79a093e8118794c6a29be579996bbaa3dd5c5b19739eae09"
+    "content_sha256": "0160203ae8db5b05a3adb9517c21a9bac378a85ccfc481e8fa008ee88168ac88"
   },
   {
     "path": "/catalogue",
@@ -69,7 +82,7 @@
     "canonical": "https://agileresources-intl.com/catalogue",
     "markdown_url": "https://agileresources-intl.com/catalogue.md",
     "type": "CollectionPage",
-    "content_sha256": "b0dfdf14682dc2db8b10e3b5b5cf5f5a9e5e333282959584e267c8e42ef88880"
+    "content_sha256": "c2384756cd40c0319f1e03594c9c79c72a92a3f22db4bb52371619f012c253b4"
   },
   {
     "path": "/reseau-experts",
@@ -81,7 +94,7 @@
     "canonical": "https://agileresources-intl.com/reseau-experts",
     "markdown_url": "https://agileresources-intl.com/reseau-experts.md",
     "type": "CollectionPage",
-    "content_sha256": "72eedcc0fb8f0910182e37b9482861ef021926e804f3fb0fd44dfcc13e50acee"
+    "content_sha256": "53310a1db47a15215944f051cc7fbc5f5537b861c7b1dc3051045bf3ed050c93"
   },
   {
     "path": "/temoignages",
@@ -93,7 +106,7 @@
     "canonical": "https://agileresources-intl.com/temoignages",
     "markdown_url": "https://agileresources-intl.com/temoignages.md",
     "type": "CollectionPage",
-    "content_sha256": "5ad96dde8c3b51d1f7ed7132c6c0fad54eec5f0179e9d2307a9628b01a70f049"
+    "content_sha256": "51ea62ed8d23a5cf9391214dccb034b85f490e8df0610795950591eca0fb0d3c"
   },
   {
     "path": "/services",
@@ -105,7 +118,7 @@
     "canonical": "https://agileresources-intl.com/services",
     "markdown_url": "https://agileresources-intl.com/services.md",
     "type": "WebPage",
-    "content_sha256": "a4a0860fbc4d9b14a05748872e228f36a7e48a4a77f060d2c797477f78162381"
+    "content_sha256": "f8d4a669e84d145b966dd65890d29b5ec84670d50ba5efa2933e816cb89ccbc1"
   },
   {
     "path": "/a-propos",
@@ -117,7 +130,7 @@
     "canonical": "https://agileresources-intl.com/a-propos",
     "markdown_url": "https://agileresources-intl.com/a-propos.md",
     "type": "AboutPage",
-    "content_sha256": "347e3ab017c5ef9c52a602fa0a8f2dd37e258dee143cfb5578a33e25d8bd78bd"
+    "content_sha256": "cdcd9ce2828ef610e139f7c6da54daa94f290023ff538766f95a0418206a983a"
   },
   {
     "path": "/mot-du-president",
@@ -129,7 +142,7 @@
     "canonical": "https://agileresources-intl.com/mot-du-president",
     "markdown_url": "https://agileresources-intl.com/mot-du-president.md",
     "type": "WebPage",
-    "content_sha256": "e2ddd4b1023eaa6b1a861bd210fd6a3ed08efa74b4c16e3098e0d809d067a9b9"
+    "content_sha256": "11a96384ebcd09d8b6cd81757a16a618dab2408d6e8c4a1ab6b4bf3ecd90c010"
   },
   {
     "path": "/mot-du-directeur-general",
@@ -141,7 +154,7 @@
     "canonical": "https://agileresources-intl.com/mot-du-directeur-general",
     "markdown_url": "https://agileresources-intl.com/mot-du-directeur-general.md",
     "type": "WebPage",
-    "content_sha256": "410a662d546bedbc0a292ffc4e49cb2d0f48233b5ed5c2a9b84ddad2437e22e3"
+    "content_sha256": "8c02da8cde9329ac5a0c12413b2e153eeb69de20e23e7245fc9893739cb75adf"
   },
   {
     "path": "/contact",
@@ -153,7 +166,7 @@
     "canonical": "https://agileresources-intl.com/contact",
     "markdown_url": "https://agileresources-intl.com/contact.md",
     "type": "ContactPage",
-    "content_sha256": "f97f5386e909baa77eefafcab9cf545365341ac3bd4eb10742faf2309e5108b2"
+    "content_sha256": "11be0ff67901150b4355f516febf671e5cee04ab434da1565b4cc5ab73447d9e"
   },
   {
     "path": "/mentions-legales",
@@ -165,7 +178,7 @@
     "canonical": "https://agileresources-intl.com/mentions-legales",
     "markdown_url": "https://agileresources-intl.com/mentions-legales.md",
     "type": "WebPage",
-    "content_sha256": "135864197bde549b730dac5db6ac5cb99e46d0b19a5ec1cd9ee83ed0fe22b3c8"
+    "content_sha256": "89d445cbb508f00b54d083261ccac5b85060e5b417d9b636f6d0778f44a08ef1"
   },
   {
     "path": "/conditions-utilisation",
@@ -177,7 +190,7 @@
     "canonical": "https://agileresources-intl.com/conditions-utilisation",
     "markdown_url": "https://agileresources-intl.com/conditions-utilisation.md",
     "type": "WebPage",
-    "content_sha256": "a6660c05a8268a90111ae7fda9443e306c4337fb14f0fd63324150fddb03e523"
+    "content_sha256": "3c80d672dcd4ca7639fb40ec767981e5c7d6d1269bcdf8fc3c282468d1fa6e49"
   },
   {
     "path": "/confidentialite",
@@ -189,7 +202,7 @@
     "canonical": "https://agileresources-intl.com/confidentialite",
     "markdown_url": "https://agileresources-intl.com/confidentialite.md",
     "type": "WebPage",
-    "content_sha256": "167d9dc774e3976a83f205dac0f6f12e5bb2926c2984922c63f88e57ce27181d"
+    "content_sha256": "add1ca52a455f261e8c0e86bb6d2e973537bdcc3fa480c983a053c1a0080d147"
   },
   {
     "path": "/catalogue/ascension-professionnelle",
@@ -202,7 +215,7 @@
     "markdown_url": "https://agileresources-intl.com/catalogue/ascension-professionnelle.md",
     "type": "WebPage",
     "courseId": "ascension-professionnelle",
-    "content_sha256": "af487a0ce2990e6610e25d09dd335d52c8201da00b89b67b6576c9d04908f840"
+    "content_sha256": "0d26fb82f8199727f64abde0cc1ea6cf2a4f7f074b492fc83138b378693335b3"
   },
   {
     "path": "/catalogue/gestion-conflits-interpersonnels",
@@ -215,7 +228,7 @@
     "markdown_url": "https://agileresources-intl.com/catalogue/gestion-conflits-interpersonnels.md",
     "type": "WebPage",
     "courseId": "gestion-conflits-interpersonnels",
-    "content_sha256": "8d38349f2a814291c04a363a7c852137758cd65b057b84e50efa8cd8fc53cb1f"
+    "content_sha256": "d041891953681d7c9fa493e198b6d43506212478f44107192100dbc1194d6846"
   },
   {
     "path": "/catalogue/identite-professionnelle-personal-branding",
@@ -228,7 +241,7 @@
     "markdown_url": "https://agileresources-intl.com/catalogue/identite-professionnelle-personal-branding.md",
     "type": "WebPage",
     "courseId": "identite-professionnelle-personal-branding",
-    "content_sha256": "cb007dbd7575fd63541590042480cecc81ddc847216c02b279c752f3bf9b99f9"
+    "content_sha256": "70a002e6aee5bb2fe299bf04e2dc81b4635a962fc08df961c4dc2023d8da9051"
   },
   {
     "path": "/catalogue/selection-leader-performant",
@@ -241,7 +254,7 @@
     "markdown_url": "https://agileresources-intl.com/catalogue/selection-leader-performant.md",
     "type": "WebPage",
     "courseId": "selection-leader-performant",
-    "content_sha256": "afd0c5849471d54d895b7a195f049a39d41c562d369157f47c70c74ba7ad2d97"
+    "content_sha256": "f4801f5854d4d8e1adc2b0800531aa27a5e47887a255a31a383915f9b145c38c"
   },
   {
     "path": "/catalogue/integration-leader-nouvelle-equipe",
@@ -254,7 +267,7 @@
     "markdown_url": "https://agileresources-intl.com/catalogue/integration-leader-nouvelle-equipe.md",
     "type": "WebPage",
     "courseId": "integration-leader-nouvelle-equipe",
-    "content_sha256": "b544ea781cd1043b344ffb4d4e8d8361a1100578071c5a6d3d2fe71d8b039615"
+    "content_sha256": "f17b4878844693b7ab8b3ec7ce5237c5b758372b2564b5f15a15dcb087ffe076"
   },
   {
     "path": "/catalogue/redressement-equipe-dysfonctionnelle",
@@ -267,7 +280,7 @@
     "markdown_url": "https://agileresources-intl.com/catalogue/redressement-equipe-dysfonctionnelle.md",
     "type": "WebPage",
     "courseId": "redressement-equipe-dysfonctionnelle",
-    "content_sha256": "137ae2c1f4731b8d55e09c7e1c3883b243f26585bb5637caf2458f91a6274801"
+    "content_sha256": "6bf53450b1e1a9ef153155cb07186d14eaa5b8230c6717487ee9d2b2b5ab63b8"
   },
   {
     "path": "/catalogue/creation-equipe-performante",
@@ -280,7 +293,20 @@
     "markdown_url": "https://agileresources-intl.com/catalogue/creation-equipe-performante.md",
     "type": "WebPage",
     "courseId": "creation-equipe-performante",
-    "content_sha256": "cb11c94131cd3167e0a2661705542558f89c5e1ef5004bea6a2cdb2b66282a5c"
+    "content_sha256": "fd31ac46be61e95f8af01e24d3d028db97b61be53c281c7c90407c125604d956"
+  },
+  {
+    "path": "/en/formations/techniques-recherche-emploi-bamako",
+    "route": "/formations/techniques-recherche-emploi-bamako",
+    "language": "en",
+    "h1": "Job-search techniques for 2027",
+    "title": "Job-search techniques for 2027 | ARI",
+    "description": "UAMSAT × ARI workshop in Bamako: networking, CV, LinkedIn and interviews with Alpha Touré. Free session on 28 December 2026, 9 am–12 noon.",
+    "canonical": "https://agileresources-intl.com/en/formations/techniques-recherche-emploi-bamako",
+    "markdown_url": "https://agileresources-intl.com/en/formations/techniques-recherche-emploi-bamako.md",
+    "image": "https://agileresources-intl.com/assets/formation-uamsat-bamako-20261228.jpg",
+    "type": "WebPage",
+    "content_sha256": "efe95de075bf4c55f0c15153c623bed2804fd9f8ac6719ed3e7c70162765f80e"
   },
   {
     "path": "/en/sirexe-2026",
@@ -292,7 +318,7 @@
     "canonical": "https://agileresources-intl.com/en/sirexe-2026",
     "markdown_url": "https://agileresources-intl.com/en/sirexe-2026.md",
     "type": "WebPage",
-    "content_sha256": "d59dc07a981225106cacdd0a5113319e73b300f7e922b323bacef1d157e8f52a"
+    "content_sha256": "fdd28996b90c9d617279cd77828fbacd52b0a31d047a39b6c00c159681bfb201"
   },
   {
     "path": "/en",
@@ -304,7 +330,7 @@
     "canonical": "https://agileresources-intl.com/en",
     "markdown_url": "https://agileresources-intl.com/en/index.md",
     "type": "WebPage",
-    "content_sha256": "72e0f66790749de3ad68181519ec18e70ccc44de638c37d9c2bd3abb3b8013b2"
+    "content_sha256": "e4eb52367174034072564f4d5e8aa051cd6d08a74676e38499a0ceefe13c4a9b"
   },
   {
     "path": "/en/industries",
@@ -316,7 +342,7 @@
     "canonical": "https://agileresources-intl.com/en/industries",
     "markdown_url": "https://agileresources-intl.com/en/industries.md",
     "type": "WebPage",
-    "content_sha256": "f815b1cf4374863053b57a8212e3d4f234389f4d921d1a20429a8647a5d9eff1"
+    "content_sha256": "2ae6894170b150d6f5b949e1fb3ef3d297e9cd80f47bf2b90c7806a6d6687280"
   },
   {
     "path": "/en/entreprises",
@@ -328,7 +354,7 @@
     "canonical": "https://agileresources-intl.com/en/entreprises",
     "markdown_url": "https://agileresources-intl.com/en/entreprises.md",
     "type": "WebPage",
-    "content_sha256": "2399edba6f115b8379c6760daa0546a14e68c058bf44117756c696dc2239d1db"
+    "content_sha256": "cac341dba5c512770b558ae794209e657120eae14ea48fa60116f488bb6bcb18"
   },
   {
     "path": "/en/candidats",
@@ -340,7 +366,7 @@
     "canonical": "https://agileresources-intl.com/en/candidats",
     "markdown_url": "https://agileresources-intl.com/en/candidats.md",
     "type": "WebPage",
-    "content_sha256": "914b4a0541bf3b10d3e16254586a66b9d7fc401db3acd639d271e724fbec0ea6"
+    "content_sha256": "47a63c4fba8b1a54216400c1b235369a22565bb3654fe787423306e55f204a49"
   },
   {
     "path": "/en/catalogue",
@@ -352,7 +378,7 @@
     "canonical": "https://agileresources-intl.com/en/catalogue",
     "markdown_url": "https://agileresources-intl.com/en/catalogue.md",
     "type": "CollectionPage",
-    "content_sha256": "f512db9171c798077d2c1401fcc08e66103ee5ccceb2dcc5703b5a5d9f46a608"
+    "content_sha256": "1b0f452e3fe5566d306d8fdcd1514ec09fe3ce3d511d007f6b75beb95b4b4f77"
   },
   {
     "path": "/en/reseau-experts",
@@ -364,7 +390,7 @@
     "canonical": "https://agileresources-intl.com/en/reseau-experts",
     "markdown_url": "https://agileresources-intl.com/en/reseau-experts.md",
     "type": "CollectionPage",
-    "content_sha256": "474dfef378cfb72b09fdaf228168461efc01cae8846b8ebfffe5b299f3aa487f"
+    "content_sha256": "59521ec29238ffd37d20cebe37d39ddcbf23d8b10538d50b82b22d61013d8208"
   },
   {
     "path": "/en/temoignages",
@@ -376,7 +402,7 @@
     "canonical": "https://agileresources-intl.com/en/temoignages",
     "markdown_url": "https://agileresources-intl.com/en/temoignages.md",
     "type": "CollectionPage",
-    "content_sha256": "83900f4ab6e9426ff092b19035919e89234f470a7e0b3488ef0d0d0febdd3108"
+    "content_sha256": "52b91064217314539cd5c1bb0c1014756c1e3f188e239b6bfc1a058ae7cf1e0c"
   },
   {
     "path": "/en/services",
@@ -388,7 +414,7 @@
     "canonical": "https://agileresources-intl.com/en/services",
     "markdown_url": "https://agileresources-intl.com/en/services.md",
     "type": "WebPage",
-    "content_sha256": "09de50c68b2568971f6265698d5871eadfb8241a0d681cb09c3ae4aa01402a54"
+    "content_sha256": "24c97ff3f3b56c9b54f2b091ece5a54d1d60c903a5076649a03fe49284f9ca9f"
   },
   {
     "path": "/en/a-propos",
@@ -400,7 +426,7 @@
     "canonical": "https://agileresources-intl.com/en/a-propos",
     "markdown_url": "https://agileresources-intl.com/en/a-propos.md",
     "type": "AboutPage",
-    "content_sha256": "133b787d1b6b6992c73a9c85561b62f6afd450591b40c09db1a4ae2d258438de"
+    "content_sha256": "6f76ad6962739fc47bb6e4a04fa3005456c4f7c5691f988941ba4f96bcb29909"
   },
   {
     "path": "/en/mot-du-president",
@@ -412,7 +438,7 @@
     "canonical": "https://agileresources-intl.com/en/mot-du-president",
     "markdown_url": "https://agileresources-intl.com/en/mot-du-president.md",
     "type": "WebPage",
-    "content_sha256": "4556fff97d88d01179009d4d2c9e959eb4ae6e9dfb77651f80fc33c78c58b726"
+    "content_sha256": "d6e3ca242308d778379aa8b105a00dbd0958f06f7eb0dc81e66492ead3e30f77"
   },
   {
     "path": "/en/mot-du-directeur-general",
@@ -424,7 +450,7 @@
     "canonical": "https://agileresources-intl.com/en/mot-du-directeur-general",
     "markdown_url": "https://agileresources-intl.com/en/mot-du-directeur-general.md",
     "type": "WebPage",
-    "content_sha256": "70e947089027c8de95a64def5e1b95bf35ad294082d4f0f6e3ad78f8a2a78775"
+    "content_sha256": "6bc201d2c20922e552431f2921977d9b8214acdef67ea3c9a6aa5039a4846617"
   },
   {
     "path": "/en/contact",
@@ -436,7 +462,7 @@
     "canonical": "https://agileresources-intl.com/en/contact",
     "markdown_url": "https://agileresources-intl.com/en/contact.md",
     "type": "ContactPage",
-    "content_sha256": "270c87f8eecf9b13d7a04658ec8d023b61f1209945532d9536792a987b77b561"
+    "content_sha256": "6134158a76ca9f2582adeb5f039f38af945d500165d0b9427f921080e6f3b9cc"
   },
   {
     "path": "/en/mentions-legales",
@@ -448,7 +474,7 @@
     "canonical": "https://agileresources-intl.com/en/mentions-legales",
     "markdown_url": "https://agileresources-intl.com/en/mentions-legales.md",
     "type": "WebPage",
-    "content_sha256": "180e95088c7607008395aa3541f8297d2f3b32ea20e4bf2291e1f7328a831ed0"
+    "content_sha256": "b5146465ff2a514ab51eea6ee5c76130330af18979e1b87eb9c386a7b722917c"
   },
   {
     "path": "/en/conditions-utilisation",
@@ -460,7 +486,7 @@
     "canonical": "https://agileresources-intl.com/en/conditions-utilisation",
     "markdown_url": "https://agileresources-intl.com/en/conditions-utilisation.md",
     "type": "WebPage",
-    "content_sha256": "5f13b54198b070d977d988c7c55fcc4e8b683b191880e0ae5635636f1693c2f3"
+    "content_sha256": "a0afdd821e27f4dac8d5123c86e36400b6cb48f7ee6283e0a6aff9c0fe4274ce"
   },
   {
     "path": "/en/confidentialite",
@@ -472,7 +498,7 @@
     "canonical": "https://agileresources-intl.com/en/confidentialite",
     "markdown_url": "https://agileresources-intl.com/en/confidentialite.md",
     "type": "WebPage",
-    "content_sha256": "dec7a7119969847cf8b9ebfb08a1304898f844fb484c1bf5b31b06aeb198c18e"
+    "content_sha256": "48362fb48ac4362a9d4182dd85e214a101e703c44ea757e62546ece8d268d297"
   },
   {
     "path": "/en/catalogue/ascension-professionnelle",
@@ -485,7 +511,7 @@
     "markdown_url": "https://agileresources-intl.com/en/catalogue/ascension-professionnelle.md",
     "type": "WebPage",
     "courseId": "ascension-professionnelle",
-    "content_sha256": "ae9ce215c7fc0ef3fe23d4be9ee2473af81da2bc7883624c0ce51a35bfbcdb66"
+    "content_sha256": "6e65d32ee6cddfe053071725928e7bcb161ee731f75e6f249d1ab5db968d1e6a"
   },
   {
     "path": "/en/catalogue/gestion-conflits-interpersonnels",
@@ -498,7 +524,7 @@
     "markdown_url": "https://agileresources-intl.com/en/catalogue/gestion-conflits-interpersonnels.md",
     "type": "WebPage",
     "courseId": "gestion-conflits-interpersonnels",
-    "content_sha256": "898c37da2904e9abf04017cbc4de563843fa56e0822c608749e57cf4453de3ad"
+    "content_sha256": "3111cc9fa2a1f1c75cc0be8e4c6976db0b0559bacf9ced2d1b452920e56d5c10"
   },
   {
     "path": "/en/catalogue/identite-professionnelle-personal-branding",
@@ -511,7 +537,7 @@
     "markdown_url": "https://agileresources-intl.com/en/catalogue/identite-professionnelle-personal-branding.md",
     "type": "WebPage",
     "courseId": "identite-professionnelle-personal-branding",
-    "content_sha256": "ce7e671c44fbe8fb2addee10db6c4da3d9d1972652e1f3548ae0246f43dde9c5"
+    "content_sha256": "d7ca6c8b8565329d606eff31c4b8fec80367f059ce85c748b710b339f9eb1161"
   },
   {
     "path": "/en/catalogue/selection-leader-performant",
@@ -524,7 +550,7 @@
     "markdown_url": "https://agileresources-intl.com/en/catalogue/selection-leader-performant.md",
     "type": "WebPage",
     "courseId": "selection-leader-performant",
-    "content_sha256": "9cd7b30ed1f9bc07b06f2f24c66ceb26f2e3b455daa878d2a02e552708bcf707"
+    "content_sha256": "e861d26edb15570fe679f8db3a67d3eb7dbf2be2313101907147ad73e16dde6f"
   },
   {
     "path": "/en/catalogue/integration-leader-nouvelle-equipe",
@@ -537,7 +563,7 @@
     "markdown_url": "https://agileresources-intl.com/en/catalogue/integration-leader-nouvelle-equipe.md",
     "type": "WebPage",
     "courseId": "integration-leader-nouvelle-equipe",
-    "content_sha256": "fcbef14a53d053583d76cfb8e2111af1f647b621b4f37e54a8a7e4b43635533b"
+    "content_sha256": "72ffb94a280fb3cf62cae0c5caccc291e7ade5eae9f7f462959313a3f528d3fd"
   },
   {
     "path": "/en/catalogue/redressement-equipe-dysfonctionnelle",
@@ -550,7 +576,7 @@
     "markdown_url": "https://agileresources-intl.com/en/catalogue/redressement-equipe-dysfonctionnelle.md",
     "type": "WebPage",
     "courseId": "redressement-equipe-dysfonctionnelle",
-    "content_sha256": "9cf870716cfee68f024f6159cab3e999bd5c769702f022939c6bba2c7a484b29"
+    "content_sha256": "5e4e4bcde74ccab813e59b3dfe59519d8e1c02aa07e3f133f6a3b802ebd5de75"
   },
   {
     "path": "/en/catalogue/creation-equipe-performante",
@@ -563,6 +589,6 @@
     "markdown_url": "https://agileresources-intl.com/en/catalogue/creation-equipe-performante.md",
     "type": "WebPage",
     "courseId": "creation-equipe-performante",
-    "content_sha256": "9e7e2c19e13bb54640513e6a811c1cbe34549cd5fe6e564315c31c26c32d3f91"
+    "content_sha256": "9b67886046aa115feb9aa132ee18ae844a1fa86717e4764f62f36bda6813d3e3"
   }
 ]

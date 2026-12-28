@@ -12,7 +12,7 @@ def get(path,headers=None,method='GET',data=None):
    if attempt==2:raise
   print('Retrying transient response:',method,path,flush=True);time.sleep(1)
 s,robots,h=get('/robots.txt');assert s==200 and 'text/plain' in h['Content-Type'];assert 'Content-Signal: search=yes, ai-train=no' in robots;assert 'Sitemap: '+canonical+'/sitemap.xml' in robots
-s,xml,h=get('/sitemap.xml');assert s==200;ns={'s':'http://www.sitemaps.org/schemas/sitemap/0.9'};urls=[x.text for x in ET.fromstring(xml).findall('s:url/s:loc',ns)];assert len(urls)==46 and len(set(urls))==46
+s,xml,h=get('/sitemap.xml');assert s==200;ns={'s':'http://www.sitemaps.org/schemas/sitemap/0.9'};urls=[x.text for x in ET.fromstring(xml).findall('s:url/s:loc',ns)];assert len(urls)==48 and len(set(urls))==48
 all_types=set()
 def check_page(url):
  path=url.removeprefix(canonical);s,html,h=get(path);assert s==200,(path,s);assert h.get('X-ARI-Public-Version','').startswith('20261211-agent-');assert len(re.findall(r'<h1(?:\s|>)',html,re.I))==1,path
@@ -26,7 +26,7 @@ def check_page(url):
  return types
 with concurrent.futures.ThreadPoolExecutor(max_workers=4) as pool:
  for types in pool.map(check_page,urls):all_types|=types
-print('PASS: 46 sitemap URLs; substantive raw HTML; one H1; title/description/canonical; JSON-LD; contact links; no public sessions; Markdown negotiation and alternates.')
+print('PASS: 48 sitemap URLs; substantive raw HTML; one H1; title/description/canonical; JSON-LD; contact links; no public sessions; Markdown negotiation and alternates.')
 for path in ['/agent-missing-test-20261211','/en/agent-missing-test-20261211','/not-real.txt','/not-real.md']:
  s,body,h=get(path);assert s==404,(path,s);assert 'noindex' in h.get('X-Robots-Tag','')
 s,home,headers=get('/');etag=headers['ETag'];assert get('/',{'If-None-Match':etag})[0]==304;assert get('/',{'If-None-Match':'W/'+etag.removeprefix('W/')})[0]==304
@@ -50,7 +50,7 @@ s,body,h=rpc('tools/call',{'name':'ari_search_pages','arguments':{'query':'forma
 s,body,h=rpc('tools/call',{'name':'ari_read_page','arguments':{'path':'/a-propos'}});assert '# ' in json.loads(body)['result']['structuredContent']['markdown']
 s,body,h=rpc('tools/call',{'name':'ari_list_training','arguments':{'language':'en'}});assert len(json.loads(body)['result']['structuredContent']['programmes'])==7
 s,body,h=rpc('tools/call',{'name':'ari_contact_details','arguments':{}});assert json.loads(body)['result']['structuredContent']['email']=='contact@agileresources-intl.com'
-s,body,h=rpc('resources/list');resources=json.loads(body)['result']['resources'];assert len(resources)==47
+s,body,h=rpc('resources/list');resources=json.loads(body)['result']['resources'];assert len(resources)==49
 s,body,h=rpc('resources/read',{'uri':resources[1]['uri']});assert 'text' in json.loads(body)['result']['contents'][0]
 for path in ['/admin/candidatures.php','/admin/formations.php','/../admin','https://example.com','/candidate-application.php']:
  s,body,h=rpc('tools/call',{'name':'ari_read_page','arguments':{'path':path}});assert json.loads(body)['error']['code']==-32602

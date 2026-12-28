@@ -39,6 +39,10 @@ else{
     $template=preg_replace('~<title>.*?</title>~s','<title>'.$e($page['title']).'</title>',$template,1);
     $template=preg_replace('~<meta name="description" content="[^"]*">~','<meta name="description" content="'.$e($page['description']).'">',$template,1);
     foreach(['title'=>$page['title'],'description'=>$page['description']] as $name=>$value)$template=preg_replace('~<meta property="og:'.$name.'" content="[^"]*">~','<meta property="og:'.$name.'" content="'.$e($value).'">',$template,1);
+    if(!empty($page['image'])){
+        $template=preg_replace('~<meta property="og:image" content="[^"]*">~','<meta property="og:image" content="'.$e($page['image']).'">',$template,1);
+        $template=preg_replace('~<meta property="og:image:alt" content="[^"]*">~','<meta property="og:image:alt" content="'.$e($page['h1']).'">',$template,1);
+    }
     $base=ARI_PUBLIC_ORIGIN;$fr=$base.$page['route'];$en=$base.($page['route']==='/'?'/en':'/en'.$page['route']);
     $head='<link rel="canonical" href="'.$e($page['canonical']).'">' ."\n".'<meta property="og:url" content="'.$e($page['canonical']).'">' ."\n".'<link rel="alternate" hreflang="fr" href="'.$e($fr).'">' ."\n".'<link rel="alternate" hreflang="en" href="'.$e($en).'">' ."\n".'<link rel="alternate" hreflang="x-default" href="'.$e($fr).'">' ."\n".'<link rel="alternate" type="text/markdown" href="'.$e($page['markdown_url']).'" title="Markdown">' ."\n".'<script type="application/ld+json">'.json_encode(ari_public_schema($page),JSON_THROW_ON_ERROR|JSON_UNESCAPED_SLASHES|JSON_UNESCAPED_UNICODE|JSON_HEX_TAG|JSON_HEX_AMP|JSON_HEX_APOS|JSON_HEX_QUOT).'</script>' ."\n";
     $template=str_replace('</head>',$head.'</head>',$template);

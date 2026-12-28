@@ -6,7 +6,7 @@
 
 Testimonials are fetched and rendered on the server for each request. Editing or hiding a testimonial in the existing back-office therefore affects raw HTML and Markdown immediately, without rebuilding. A backend failure does not fall back to an outdated published testimonial. Public image overrides are applied without starting an administrator session. Public testimonial reads have a five-second timeout, so a slow backend cannot hold the whole page for the longer timeout used by private submissions.
 
-There are 46 public canonical pages, all listed in `sitemap.xml` with French/English alternates. The homepage, services, course programmes, experts, leadership, testimonials, contact and basic legal-information pages are included. Administrators, candidate records, CVs and form-processing endpoints are not published through these interfaces.
+There are 48 public canonical pages, all listed in `sitemap.xml` with French/English alternates. The homepage, services, course programmes, experts, leadership, testimonials, contact and basic legal-information pages are included. Administrators, candidate records, CVs and form-processing endpoints are not published through these interfaces.
 
 ## Discovery
 
@@ -55,7 +55,7 @@ Set `ARI_CHROMIUM` to a locally installed Chromium executable when needed. Set `
 
 ## Validation
 
-Local checks cover all 46 HTML pages and Markdown alternates, sitemap and robots parsing, one H1 per page, titles/descriptions/canonicals, nine structured-data types, conditional requests, real 404s, input and Origin rejection, and MCP operations. Dynamic tests verify immediate testimonial editing/hiding and fail-closed rendering. Browser tests cover desktop and mobile with JavaScript enabled and disabled, existing candidate-form preparation, training selection and mobile navigation. Native WebMCP registration and execution were tested in compatible Chromium, plus compatibility tests for both API locations.
+Local checks cover all 48 HTML pages and Markdown alternates, sitemap and robots parsing, one H1 per page, titles/descriptions/canonicals, nine structured-data types, conditional requests, real 404s, input and Origin rejection, and MCP operations. Dynamic tests verify immediate testimonial editing/hiding and fail-closed rendering. Browser tests cover desktop and mobile with JavaScript enabled and disabled, existing candidate-form preparation, training selection and mobile navigation. Native WebMCP registration and execution were tested in compatible Chromium, plus compatibility tests for both API locations.
 
 The Server Card was also validated against the experimental extension’s JSON Schema. SameAs and missing statutory identity data are intentionally not counted as completed.
 

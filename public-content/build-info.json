@@ -1,11 +1,11 @@
 {
   "version": 1,
   "sourceHashes": {
-    "assets/site.js": "196203cece71a4cfb6f7174b914dabdd36c5d48cbf7578861b51ff807edfe767",
+    "assets/site.js": "46754d13f7621c05d3f6d17edc361bb3a6a4c21aecf94e53695d9b7c2540df4c",
     "assets/formations-data.js": "c3e1e35885445bd118c7db35ee77acb810650150a9288dfac424c5fd4c9dda62",
     "assets/formations.js": "00f6f1ab9513dadf341f9de614665db04ce725dc194f806eba61a41bf0bf80a5",
     "assets/sirexe.js": "631fd4c3f18600eb481e2184ce873337f8d14d3fb4b5bc4e3aeaaa8bc4db7629",
-    "index.html": "eec727c59f6ebe382c2144f0afd2e3e06ee9d66e70adccf1f664ec0819c5ef10",
-    "tools/build-public-content.cjs": "34a5dfc2c65f8dc57e4392ed5397760ef344e64757a62d0a8a11f7f2d9eb9d10"
+    "index.html": "a28dbc7fe0f3bed8498ced05c39b98f93199182c4262e9b5a0d5cb1f3b08581c",
+    "tools/build-public-content.cjs": "3b688cfbca167f438ec69733db0b046581c3a0b6bcb507d4530a76234e285384"
   }
 }
