@@ -2,7 +2,7 @@
 
 Page publique : `/formations/techniques-recherche-emploi-bamako`, avec une version anglaise sous `/en`.
 
-La navigation Formations regroupe le catalogue existant et cet atelier. Un encart compact sur l’accueil et un lien dans le catalogue mènent à la page complète. L’affiche originale fournie par l’utilisateur est conservée intégralement, sans recadrage.
+La navigation Formations regroupe le catalogue existant et cet atelier. Un encart compact sur l’accueil et un lien dans le catalogue mènent à la page complète. La page reprend la composition de l’affiche fournie : bandeau de partenaires, grand titre jaune et blanc sur fond bleu, trois publics, portrait et présentation d’Alpha Touré, trois cartes de programme, bandeau de date rouge, réservations jaunes et signature bleue. Les textes sont du HTML lisible ; l’affiche entière n’est pas utilisée comme illustration dans la page. Le logo UAMSAT provient d’une vue cadrée de l’image fournie, le portrait et le logo ARI des ressources existantes du site.
 
 Informations tirées de l’affiche : techniques de recherche d’emploi en 2027 ; lundi 28 décembre 2026, 9 h–12 h, UAMSAT à Bamako ; participation gratuite sur réservation auprès du secrétariat de l’UAMSAT ou au +223 76 07 59 84. Alpha Touré est présenté comme président d’ARI, expert international en capital humain, avec plus de 25 ans d’expérience. Public : étudiants en phase terminale, diplômés sans emploi et personnes en recherche d’emploi. Programme : réseau professionnel ; CV, LinkedIn et pitch ; entretien.
 

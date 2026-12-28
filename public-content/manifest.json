@@ -3,14 +3,14 @@
     "path": "/formations/techniques-recherche-emploi-bamako",
     "route": "/formations/techniques-recherche-emploi-bamako",
     "language": "fr",
-    "h1": "Techniques de recherche d’emploi en 2027",
-    "title": "Techniques de recherche d’emploi en 2027 | ARI",
+    "h1": "DIPLÔMÉ, MAIS TOUJOURS SANS EMPLOI ? CHANGEZ DE MÉTHODE.",
+    "title": "Techniques de recherche d’emploi en 2027 · Bamako | ARI",
     "description": "Atelier UAMSAT × ARI à Bamako : réseau professionnel, CV, LinkedIn et entretien avec Alpha Touré. Session gratuite du 28 décembre 2026, de 9 h à 12 h.",
     "canonical": "https://agileresources-intl.com/formations/techniques-recherche-emploi-bamako",
     "markdown_url": "https://agileresources-intl.com/formations/techniques-recherche-emploi-bamako.md",
     "image": "https://agileresources-intl.com/assets/formation-uamsat-bamako-20261228.jpg",
     "type": "WebPage",
-    "content_sha256": "77ff7c8bdd05c5b6a3923c006367ed3464078ff86fab0383b48501ada826c46c"
+    "content_sha256": "84622ae9e7a64cd7ba0c9c4970d2dfdef60bd65d835f8f7950f9ccf8a177231b"
   },
   {
     "path": "/sirexe-2026",
@@ -299,14 +299,14 @@
     "path": "/en/formations/techniques-recherche-emploi-bamako",
     "route": "/formations/techniques-recherche-emploi-bamako",
     "language": "en",
-    "h1": "Job-search techniques for 2027",
-    "title": "Job-search techniques for 2027 | ARI",
+    "h1": "GRADUATED, BUT STILL LOOKING FOR WORK? CHANGE YOUR APPROACH.",
+    "title": "Job-search techniques for 2027 · Bamako | ARI",
     "description": "UAMSAT × ARI workshop in Bamako: networking, CV, LinkedIn and interviews with Alpha Touré. Free session on 28 December 2026, 9 am–12 noon.",
     "canonical": "https://agileresources-intl.com/en/formations/techniques-recherche-emploi-bamako",
     "markdown_url": "https://agileresources-intl.com/en/formations/techniques-recherche-emploi-bamako.md",
     "image": "https://agileresources-intl.com/assets/formation-uamsat-bamako-20261228.jpg",
     "type": "WebPage",
-    "content_sha256": "efe95de075bf4c55f0c15153c623bed2804fd9f8ac6719ed3e7c70162765f80e"
+    "content_sha256": "368cc14c9c4ba07af629f0258cbdd1725cdd6bc651b542ef2760f318b5d10f2a"
   },
   {
     "path": "/en/sirexe-2026",
