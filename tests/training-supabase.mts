@@ -12,7 +12,7 @@ const registrations: any[] = [];
 const blobs = new Map<string, Uint8Array>();
 const nonces = new Set<string>();
 const event = {id:1,title:"Ateliers",event_date:"2026-11-21",start_time:"",duration_minutes:null,location:"",format_mode:"pending"};
-const event2={...event,id:2,slug:'uamsat-bamako-2026',title:'UAMSAT',event_date:'2026-12-28',registration_limit:null};
+const event2={...event,id:2,slug:'uamsat-bamako-2026',title:'UAMSAT',event_date:'2027-01-02',registration_limit:null};
 let nextId = 1;
 let enabled = true;
 const mock: typeof fetch = async (input: any, options: any) => {
@@ -130,7 +130,7 @@ assert.equal(promoted.notify,true);
 console.log("Supabase handler checks passed: signatures, replay, expiry, revocation, CRUD, >30 confirmations, CSV source search, CV isolation/cleanup, session parameters.");
 
 const uamsat={event_slug:'uamsat-bamako-2026'};
-assert.equal((await call({action:'info',...uamsat})).event_date,'2026-12-28');
+assert.equal((await call({action:'info',...uamsat})).event_date,'2027-01-02');
 const oldTotal=registrations.filter(r=>r.event_id===1).length;
 const newRegistration=await call({...base,...uamsat,email:'participant0@example.invalid',cv_base64:pdf.toString('base64')});
 assert.equal(newRegistration.status,'pending');

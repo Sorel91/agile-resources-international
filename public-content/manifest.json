@@ -5,12 +5,12 @@
     "language": "fr",
     "h1": "DIPLÔMÉ, MAIS TOUJOURS SANS EMPLOI ? CHANGEZ DE MÉTHODE.",
     "title": "Techniques de recherche d’emploi en 2027 · Bamako | ARI",
-    "description": "Atelier UAMSAT × ARI à Bamako : réseau professionnel, CV, LinkedIn et entretien avec Alpha Touré. Session gratuite du 28 décembre 2026, de 9 h à 12 h.",
+    "description": "Atelier UAMSAT × ARI à Bamako : réseau professionnel, CV, LinkedIn et entretien avec Alpha Touré. Session gratuite du 2 janvier 2027, de 9 h à 12 h.",
     "canonical": "https://agileresources-intl.com/formations/techniques-recherche-emploi-bamako",
     "markdown_url": "https://agileresources-intl.com/formations/techniques-recherche-emploi-bamako.md",
-    "image": "https://agileresources-intl.com/assets/formation-uamsat-bamako-20261228.jpg",
+    "image": "https://agileresources-intl.com/assets/formation-uamsat-bamako-20270102.jpg",
     "type": "WebPage",
-    "content_sha256": "f7de69831bd523294a578a07689a54a585490833023315449b031dac333fe8d5"
+    "content_sha256": "7ca19893115be7df744460295b5484fe077373cb4f03531da41cc1460315e80f"
   },
   {
     "path": "/sirexe-2026",
@@ -34,7 +34,7 @@
     "canonical": "https://agileresources-intl.com/",
     "markdown_url": "https://agileresources-intl.com/index.md",
     "type": "WebPage",
-    "content_sha256": "585fb946d840d0a7500e51b0e04dc72bedf9e35d790db386b0ef4878e5d74099"
+    "content_sha256": "ff762247eb03879a5fd23686e585815988d2afb097866b73093cc9c7545fad5c"
   },
   {
     "path": "/industries",
@@ -82,7 +82,7 @@
     "canonical": "https://agileresources-intl.com/catalogue",
     "markdown_url": "https://agileresources-intl.com/catalogue.md",
     "type": "CollectionPage",
-    "content_sha256": "5fe472c702f8e5d7a79d23063cf781ca6ab86db69c1e07a89d270a23cd304fd2"
+    "content_sha256": "626f3780e2fade7e2515ed9720db1e0f4bc05ae5a2e22e2698347e5af99dfd71"
   },
   {
     "path": "/reseau-experts",
@@ -301,12 +301,12 @@
     "language": "en",
     "h1": "GRADUATED, BUT STILL LOOKING FOR WORK? CHANGE YOUR APPROACH.",
     "title": "Job-search techniques for 2027 · Bamako | ARI",
-    "description": "UAMSAT × ARI workshop in Bamako: networking, CV, LinkedIn and interviews with Alpha Touré. Free session on 28 December 2026, 9 am–12 noon.",
+    "description": "UAMSAT × ARI workshop in Bamako: networking, CV, LinkedIn and interviews with Alpha Touré. Free session on 2 January 2027, 9 am–12 noon.",
     "canonical": "https://agileresources-intl.com/en/formations/techniques-recherche-emploi-bamako",
     "markdown_url": "https://agileresources-intl.com/en/formations/techniques-recherche-emploi-bamako.md",
-    "image": "https://agileresources-intl.com/assets/formation-uamsat-bamako-20261228.jpg",
+    "image": "https://agileresources-intl.com/assets/formation-uamsat-bamako-20270102.jpg",
     "type": "WebPage",
-    "content_sha256": "33baf67ba70f2dab45bf9ce16322467b2e32cfe2b2b0e9b67767de602c934b7e"
+    "content_sha256": "0b5b4472d5f0c86d6cb6f3df211ec0867d67d3dd6a6f89f93a8de0db5d41c4ae"
   },
   {
     "path": "/en/sirexe-2026",
@@ -330,7 +330,7 @@
     "canonical": "https://agileresources-intl.com/en",
     "markdown_url": "https://agileresources-intl.com/en/index.md",
     "type": "WebPage",
-    "content_sha256": "98f473085dcc0bbacac36d41374c49ca56b892978ee2bd17ef3ac51e3dc75681"
+    "content_sha256": "40b0c8f82b98367db6145e3f7b84667c7f38a077e203174a8a44aef1dab7df5e"
   },
   {
     "path": "/en/industries",
@@ -378,7 +378,7 @@
     "canonical": "https://agileresources-intl.com/en/catalogue",
     "markdown_url": "https://agileresources-intl.com/en/catalogue.md",
     "type": "CollectionPage",
-    "content_sha256": "67c4463fc9c171b23f25f71e78ba26d491f3e903406c0b4fc7a55a3bc4ac11e6"
+    "content_sha256": "b2dac477a96dbf3b1ca06dcdabf2768ca94b11810a0ceeb66e0c47d3726fae69"
   },
   {
     "path": "/en/reseau-experts",

@@ -61,7 +61,7 @@
     const uamsat=eventSlug==='uamsat-bamako-2026';
     dialog.querySelector('.registration-heading .registration-eyebrow').textContent=uamsat?'UAMSAT × Agile Resources International':'Agile Resources International';
     dialog.querySelector('#registration-title').textContent=uamsat?t('Inscription — Recherche d’emploi en 2027','Register — Job-search techniques for 2027'):legacyCopy.title;
-    dialog.querySelector('.registration-date').textContent=uamsat?t('Lundi 28 décembre 2026','Monday 28 December 2026'):legacyCopy.date;
+    dialog.querySelector('.registration-date').textContent=uamsat?t('Samedi 2 janvier 2027','Saturday 2 January 2027'):legacyCopy.date;
     if(uamsat)dialog.querySelector('.registration-practical').textContent=t('De 9 h à 12 h (heure de Bamako). Lieu : UAMSAT, Bamako, Mali. Participation gratuite, sur réservation.','9 am–12 noon (Bamako time). Venue: UAMSAT, Bamako, Mali. Free participation, with reservation.');
     else dialog.querySelector('.registration-practical').innerHTML=legacyCopy.practical;
   };

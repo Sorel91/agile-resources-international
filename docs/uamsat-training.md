@@ -11,3 +11,7 @@ La page affiche une date de session explicite et ne présente pas l’atelier co
 Le contenu est compilé avec les autres pages publiques pour rester accessible sans JavaScript et en Markdown. Le sitemap et `llms.txt` incluent la nouvelle page ; l’aperçu de partage utilise l’affiche de l’atelier.
 
 L’inscription en ligne est disponible depuis l’accueil et la page dédiée. Le formulaire utilise la même base de formations que la session d’Abidjan, avec un rattachement distinct à UAMSAT/Bamako. Voir `docs/uamsat-registration.md`.
+
+## Report au 2 janvier 2027
+
+À la demande de l’utilisateur, la session est reprogrammée au samedi 2 janvier 2027, toujours de 9 h à 12 h à l’UAMSAT de Bamako. L’identifiant et la clé interne de la session sont conservés pour garder les inscriptions rattachées. La date est actualisée sur l’accueil, la page, le formulaire, les descriptions et l’aperçu de partage. L’affiche d’origine reste utilisée uniquement pour le logo UAMSAT ; le nouvel aperçu est rendu depuis la page à jour. La mise à jour de la date en base est consignée dans `supabase/training-uamsat-january-date.sql`.
