@@ -15,3 +15,7 @@ L’inscription en ligne est disponible depuis l’accueil et la page dédiée. 
 ## Report au 2 janvier 2027
 
 À la demande de l’utilisateur, la session est reprogrammée au samedi 2 janvier 2027, toujours de 9 h à 12 h à l’UAMSAT de Bamako. L’identifiant et la clé interne de la session sont conservés pour garder les inscriptions rattachées. La date est actualisée sur l’accueil, la page, le formulaire, les descriptions et l’aperçu de partage. L’affiche d’origine reste utilisée uniquement pour le logo UAMSAT ; le nouvel aperçu est rendu depuis la page à jour. La mise à jour de la date en base est consignée dans `supabase/training-uamsat-january-date.sql`.
+
+## Mise en avant sur l’accueil
+
+L’encart de la formation est la première section de l’accueil, immédiatement sous le menu et avant la présentation générale. Un fond bleu, une date mise en évidence et un bouton jaune « S’inscrire à la formation » rendent le parcours distinct du dépôt de candidature. Le bouton ouvre le formulaire existant de la session UAMSAT/Bamako. Les versions française et anglaise ont été vérifiées sur petit mobile, mobile, tablette et ordinateur, avec le bouton visible dans le premier écran.

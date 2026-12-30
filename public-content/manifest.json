@@ -34,7 +34,7 @@
     "canonical": "https://agileresources-intl.com/",
     "markdown_url": "https://agileresources-intl.com/index.md",
     "type": "WebPage",
-    "content_sha256": "ff762247eb03879a5fd23686e585815988d2afb097866b73093cc9c7545fad5c"
+    "content_sha256": "48562ac88d96824730a3696d91b92ee54d86b7d46b8fdf553637664389481f1a"
   },
   {
     "path": "/industries",
@@ -82,7 +82,7 @@
     "canonical": "https://agileresources-intl.com/catalogue",
     "markdown_url": "https://agileresources-intl.com/catalogue.md",
     "type": "CollectionPage",
-    "content_sha256": "626f3780e2fade7e2515ed9720db1e0f4bc05ae5a2e22e2698347e5af99dfd71"
+    "content_sha256": "576641b734e88dfe63bbf86ba8d2bcdfc8031f537934bb71557a25cfcb4f6a14"
   },
   {
     "path": "/reseau-experts",
@@ -330,7 +330,7 @@
     "canonical": "https://agileresources-intl.com/en",
     "markdown_url": "https://agileresources-intl.com/en/index.md",
     "type": "WebPage",
-    "content_sha256": "40b0c8f82b98367db6145e3f7b84667c7f38a077e203174a8a44aef1dab7df5e"
+    "content_sha256": "c3851a9ec3e34273958145963d7c3474c7a9fa6cec9c581b77e72d82f022e500"
   },
   {
     "path": "/en/industries",
@@ -378,7 +378,7 @@
     "canonical": "https://agileresources-intl.com/en/catalogue",
     "markdown_url": "https://agileresources-intl.com/en/catalogue.md",
     "type": "CollectionPage",
-    "content_sha256": "b2dac477a96dbf3b1ca06dcdabf2768ca94b11810a0ceeb66e0c47d3726fae69"
+    "content_sha256": "7d290d3ed508648bca95dcb71a80ab7e62dd26364c673db61dffa068bab8fe2e"
   },
   {
     "path": "/en/reseau-experts",

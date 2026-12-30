@@ -108,10 +108,10 @@ const cta = ({title = isEnglish ? "Ready to secure the right talent?" : "Prêt �
   </section>`;
 
 const uamsatRoute = '/formations/techniques-recherche-emploi-bamako';
-const uamsatTeaser = () => `<section class="uamsat-teaser" aria-labelledby="uamsat-teaser-title">
+const uamsatTeaser = (priority = false) => `<section class="uamsat-teaser${priority ? ' uamsat-teaser--priority' : ''}" aria-labelledby="uamsat-teaser-title">
   <div class="uamsat-date" aria-hidden="true"><strong>2</strong><span>${isEnglish ? 'JAN' : 'JANV.'} 2027</span></div>
-  <div class="uamsat-teaser-copy"><p class="uamsat-kicker">${isEnglish ? 'Training · UAMSAT × ARI' : 'Formation · UAMSAT × ARI'}</p><h2 id="uamsat-teaser-title">${isEnglish ? 'Job-search techniques for 2027' : 'Techniques de recherche d’emploi en 2027'}</h2><p>${isEnglish ? 'Session: 2 January 2027 · 9 am–12 noon · Bamako · Free participation' : 'Session du 2 janvier 2027 · 9 h–12 h · Bamako · Participation gratuite'}</p></div>
-  <div class="uamsat-teaser-actions"><button class="button" type="button" data-registration-open data-event-slug="uamsat-bamako-2026">${isEnglish ? 'Register for free' : 'S’inscrire gratuitement'}</button><a href="${localPath(uamsatRoute)}">${isEnglish ? 'View the programme' : 'Voir le programme'} <span aria-hidden="true">→</span></a></div>
+  <div class="uamsat-teaser-copy"><p class="uamsat-kicker">${isEnglish ? (priority ? 'Free training · UAMSAT × ARI' : 'Training · UAMSAT × ARI') : (priority ? 'Formation gratuite · UAMSAT × ARI' : 'Formation · UAMSAT × ARI')}</p><h2 id="uamsat-teaser-title">${isEnglish ? 'Job-search techniques for 2027' : 'Techniques de recherche d’emploi en 2027'}</h2><p>${isEnglish ? 'Saturday 2 January 2027 · 9 am–12 noon · UAMSAT, Bamako' : 'Samedi 2 janvier 2027 · 9 h–12 h · UAMSAT, Bamako'}</p>${priority ? `<p class="uamsat-registration-guide">${isEnglish ? 'Register here to attend this training.' : 'Inscrivez-vous ici pour participer à la formation.'}</p>` : ''}</div>
+  <div class="uamsat-teaser-actions"><button class="button" type="button" data-registration-open data-event-slug="uamsat-bamako-2026">${isEnglish ? 'Register for this training' : 'S’inscrire à la formation'}</button><a href="${localPath(uamsatRoute)}">${isEnglish ? 'View the programme' : 'Voir le programme'} <span aria-hidden="true">→</span></a></div>
 </section>`;
 const uamsatWorkshop = () => `<main class="uamsat-page uamsat-poster-layout" data-design="poster">
   <header class="uamsat-brands" aria-label="UAMSAT et Agile Resources International">
@@ -143,6 +143,7 @@ const uamsatWorkshop = () => `<main class="uamsat-page uamsat-poster-layout" dat
 
 const home = () => `
   <main>
+    ${uamsatTeaser(true)}
     <section class="home-hero two-columns">
       <div>
         <p class="eyebrow">Agile Resources International</p>
@@ -153,8 +154,6 @@ const home = () => `
       </div>
       <img src="${A}mine.webp" alt="Site minier vu du ciel" fetchpriority="high" decoding="async">
     </section>
-
-    ${uamsatTeaser()}
 
     <section class="section solutions" id="solutions">
       <p class="eyebrow">Notre Expertise</p>
